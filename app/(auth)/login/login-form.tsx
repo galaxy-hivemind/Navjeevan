@@ -6,14 +6,17 @@ import { Sparkle } from "@phosphor-icons/react";
 import { login, loginDemo, type ActionResult } from "../actions";
 import { SubmitButton } from "@/components/SubmitButton";
 import { DEMO_EMAIL, DEMO_PASSWORD } from "@/lib/demo";
+import { GoogleSignInButton } from "@/components/auth/GoogleSignInButton";
 import { AuthShell } from "@/components/auth/AuthShell";
 import { useT } from "@/lib/i18n/provider";
 
 const initialState: ActionResult = { error: null };
 
-export function LoginForm({ demo }: { demo: boolean }) {
+export function LoginForm({ demo, fillDemo = false }: { demo: boolean; fillDemo?: boolean }) {
   const t = useT();
   const [showPassword, setShowPassword] = useState(false);
+  const [email, setEmail] = useState(demo ? DEMO_EMAIL : "");
+  const [password, setPassword] = useState(demo ? DEMO_PASSWORD : "");
   const [state, formAction] = useActionState(login, initialState);
 
   return (
@@ -33,7 +36,8 @@ export function LoginForm({ demo }: { demo: boolean }) {
             name="email"
             type="email"
             autoComplete="email"
-            defaultValue={demo ? DEMO_EMAIL : undefined}
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
             required
             className="min-h-11 w-full border border-[var(--color-border-strong)] bg-[var(--color-background)] px-3 text-[15px]"
           />
@@ -53,7 +57,8 @@ export function LoginForm({ demo }: { demo: boolean }) {
               name="password"
               type={showPassword ? "text" : "password"}
               autoComplete="current-password"
-              defaultValue={demo ? DEMO_PASSWORD : undefined}
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
               required
               className="min-h-11 w-full border border-[var(--color-border-strong)] bg-[var(--color-background)] pl-3 pr-14 text-[15px]"
             />
@@ -73,6 +78,24 @@ export function LoginForm({ demo }: { demo: boolean }) {
 
         <SubmitButton>{t("auth.login.submit")}</SubmitButton>
       </form>
+
+      {!demo && fillDemo && (
+        <button
+          type="button"
+          onClick={() => {
+            setEmail(DEMO_EMAIL);
+            setPassword(DEMO_PASSWORD);
+          }}
+          className="mt-3 flex min-h-11 w-full items-center justify-center gap-2 rounded-[var(--radius-buttons)] border border-[var(--color-border)] bg-[var(--color-background)] px-4 text-[15px] font-semibold text-[var(--color-foreground)] transition-all hover:border-[var(--color-primary)] hover:bg-[var(--color-surface-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)]"
+        >
+          <Sparkle size={18} weight="fill" className="text-[var(--color-primary)]" aria-hidden />
+          {t("auth.login.demoButton")}
+        </button>
+      )}
+
+      <div className="mt-3">
+        <GoogleSignInButton />
+      </div>
 
       {demo && (
         <>

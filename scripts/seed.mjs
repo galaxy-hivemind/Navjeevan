@@ -63,15 +63,23 @@ async function main() {
   let clinicId;
   const { data: existingUsers } = await supabase.auth.admin.listUsers();
   let user = existingUsers?.users.find((u) => u.email === DEMO_EMAIL);
+  let existingProfile = null;
+  if (user) {
+    const { data } = await supabase.from("profiles").select("clinic_id").eq("id", user.id).maybeSingle();
+    existingProfile = data;
+  }
 
-  if (!user) {
-    const { data: created, error } = await supabase.auth.admin.createUser({
-      email: DEMO_EMAIL,
-      password: DEMO_PASSWORD,
-      email_confirm: true,
-    });
-    if (error) throw error;
-    user = created.user;
+  // Also covers a user left over from an interrupted earlier run (no profile yet).
+  if (!user || !existingProfile) {
+    if (!user) {
+      const { data: created, error } = await supabase.auth.admin.createUser({
+        email: DEMO_EMAIL,
+        password: DEMO_PASSWORD,
+        email_confirm: true,
+      });
+      if (error) throw error;
+      user = created.user;
+    }
 
     // create_clinic_and_profile() reads auth.uid(), which is null under a
     // service-role call — so seed the clinic/profile/template directly
@@ -126,8 +134,7 @@ async function main() {
     );
     console.log(`Created demo doctor: ${DEMO_EMAIL} / ${DEMO_PASSWORD}`);
   } else {
-    const { data: profile } = await supabase.from("profiles").select("clinic_id").eq("id", user.id).single();
-    clinicId = profile.clinic_id;
+    clinicId = existingProfile.clinic_id;
     console.log(`Demo doctor already exists (clinic ${clinicId}).`);
   }
 

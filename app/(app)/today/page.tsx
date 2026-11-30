@@ -24,6 +24,8 @@ export default async function TodayPage() {
     getClinicSnapshot(),
     getT(),
     getClinicPostnatalDue().catch((err) => {
+      // Next signals "this route is dynamic" by throwing; never swallow that.
+      if ((err as { digest?: string } | null)?.digest === "DYNAMIC_SERVER_USAGE") throw err;
       console.error("today: postnatal due card failed to load", err);
       return [];
     }),

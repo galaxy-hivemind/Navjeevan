@@ -49,6 +49,7 @@ export async function login(_prev: ActionResult, formData: FormData): Promise<Ac
 
   // Demo bypass mode for offline evaluation / local testing
   if (
+    isDemoModeEnabled() &&
     parsed.data.email.toLowerCase() === DEMO_EMAIL &&
     parsed.data.password === DEMO_PASSWORD
   ) {
@@ -76,6 +77,7 @@ export async function signup(_prev: ActionResult, formData: FormData): Promise<A
 
   // Demo bypass mode: allow signing up with demo credentials
   if (
+    isDemoModeEnabled() &&
     parsed.data.email.toLowerCase() === DEMO_EMAIL &&
     parsed.data.password === DEMO_PASSWORD
   ) {
