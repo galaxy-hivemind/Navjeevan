@@ -11,7 +11,7 @@ import {
   ShieldWarning,
   UsersThree,
 } from "@phosphor-icons/react/dist/ssr";
-import { isDemoModeEnabled } from "@/lib/demo";
+import { isDemoAccountLoginEnabled, isDemoModeEnabled } from "@/lib/demo";
 import { loginDemo } from "./(auth)/actions";
 import { getT } from "@/lib/i18n/server";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
@@ -108,7 +108,7 @@ export default async function LandingPage() {
               >
                 {t("landing.cta.signIn")}
               </Link>
-              {isDemoModeEnabled() && (
+              {(isDemoModeEnabled() || isDemoAccountLoginEnabled()) && (
                 <form action={loginDemo} className="w-full sm:w-auto">
                   <button
                     type="submit"

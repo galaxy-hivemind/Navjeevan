@@ -6,7 +6,7 @@ import { RECOVERY_COOKIE, verifyRecoveryProof } from "@/lib/passwordRecovery";
 import { createClient } from "@/lib/supabase/server";
 import { getT } from "@/lib/i18n/server";
 import type { Translator } from "@/lib/i18n/translate-client";
-import { DEMO_COOKIE, DEMO_EMAIL, DEMO_PASSWORD, isDemoModeEnabled, isSupabaseConfigured } from "@/lib/demo";
+import { DEMO_COOKIE, DEMO_EMAIL, DEMO_PASSWORD, isDemoAccountLoginEnabled, isDemoModeEnabled, isSupabaseConfigured } from "@/lib/demo";
 
 export interface ActionResult {
   error: string | null;
@@ -34,7 +34,13 @@ async function startDemoSession(): Promise<never> {
 }
 
 export async function loginDemo(): Promise<void> {
-  await startDemoSession();
+  if (isDemoModeEnabled()) await startDemoSession();
+  // Hosted demo: sign in as the seeded demo doctor via real Supabase auth.
+  if (!isDemoAccountLoginEnabled() || !isSupabaseConfigured()) redirect("/login");
+  const supabase = await createClient();
+  const { error } = await supabase.auth.signInWithPassword({ email: DEMO_EMAIL, password: DEMO_PASSWORD });
+  if (error) redirect("/login");
+  redirect("/today");
 }
 
 export async function login(_prev: ActionResult, formData: FormData): Promise<ActionResult> {
