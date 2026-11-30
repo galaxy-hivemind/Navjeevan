@@ -35,10 +35,10 @@ export function AuthShell({ children }: { children: React.ReactNode }) {
             src="/logo-120.jpg"
             width={44}
             height={44}
-            alt="MatruSetu"
+            alt="Navjeevan"
             className="h-11 w-11 shrink-0 rounded-2xl object-cover shadow-[0_4px_16px_rgba(0,0,0,0.2)] border border-white/25"
           />
-          <span className="text-[20px] font-bold tracking-tight">MatruSetu</span>
+          <span className="text-[20px] font-bold tracking-tight">Navjeevan</span>
         </Link>
 
         <div>
@@ -70,10 +70,10 @@ export function AuthShell({ children }: { children: React.ReactNode }) {
             src="/logo-80.jpg"
             width={40}
             height={40}
-            alt="MatruSetu"
+            alt="Navjeevan"
             className="h-10 w-10 shrink-0 rounded-xl object-cover shadow-sm border border-[var(--color-border)]"
           />
-          <span className="text-[18px] font-bold tracking-tight">MatruSetu</span>
+          <span className="text-[18px] font-bold tracking-tight">Navjeevan</span>
         </Link>
         <div className="w-full max-w-md rounded-[var(--radius-sections)] border border-[var(--color-border)] bg-[var(--color-background)] p-8 shadow-[0_1px_2px_rgb(34_27_43/0.04),0_24px_48px_-24px_rgb(62_42_92/0.25)]">
           <div className="mb-6 flex items-center gap-3 border-b border-[var(--color-border)] pb-4">
@@ -82,11 +82,11 @@ export function AuthShell({ children }: { children: React.ReactNode }) {
               src="/logo-120.jpg"
               width={48}
               height={48}
-              alt="MatruSetu"
+              alt="Navjeevan"
               className="h-12 w-12 shrink-0 rounded-2xl object-cover shadow-[0_4px_12px_rgba(62,42,92,0.15)] border border-[var(--color-border)]"
             />
             <div>
-              <p className="text-[17px] font-bold tracking-tight text-[var(--color-foreground)]">MatruSetu</p>
+              <p className="text-[17px] font-bold tracking-tight text-[var(--color-foreground)]">Navjeevan</p>
               <p className="text-[12px] text-[var(--color-charcoal)]">{t("auth.shell.subtitle")}</p>
             </div>
           </div>

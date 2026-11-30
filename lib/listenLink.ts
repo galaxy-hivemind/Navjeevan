@@ -15,7 +15,7 @@ import { COUNSELING_LANGUAGES, type CounselingLanguage } from "@/lib/voiceCounse
 export const LISTEN_LINK_DEFAULT_TTL_SECONDS = 14 * 24 * 60 * 60;
 
 // Used ONLY for the pure offline demo (DEMO_MODE=1 and Supabase not configured). Never applies in production.
-const DEMO_DEV_SECRET = "matrusetu-demo-only-listen-link-secret";
+const DEMO_DEV_SECRET = "navjeevan-demo-only-listen-link-secret";
 
 export class ListenLinkConfigError extends Error {
   constructor() {

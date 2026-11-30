@@ -88,7 +88,7 @@ test("signup -> onboarding -> patient with late-booking schedule -> document cap
   // --- Document capture: inject a synthetic canvas image with known text
   // (no fixture asset needed), verify OCR recognizes it and it's searchable. ---
   await page.goto("/documents");
-  const ocrText = `MATRUSETU E2E ${RUN_ID}`;
+  const ocrText = `NAVJEEVAN E2E ${RUN_ID}`;
   await injectTestImage(page, "input[type=file]", ocrText);
   await expect(page.getByText("Done")).toBeVisible({ timeout: 30_000 });
   await expect(page.getByText("Text found")).toBeVisible({ timeout: 10_000 });

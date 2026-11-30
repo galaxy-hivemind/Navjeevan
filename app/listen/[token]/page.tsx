@@ -13,7 +13,7 @@ import { MotherAudioPlayer } from "@/components/MotherAudioPlayer";
 // Public, token-gated page: keep it out of search indexes and never leak the
 // token (it is in the URL) via the Referer header.
 export const metadata: Metadata = {
-  title: "MatruSetu",
+  title: "Navjeevan",
   robots: { index: false, follow: false, nocache: true },
   referrer: "no-referrer",
 };
@@ -36,7 +36,7 @@ export default async function PublicListenPage({ params }: { params: Promise<{ t
   let name: string;
   let age: number | null;
   let lmp: string | null;
-  let clinicName = "MatruSetu Clinic";
+  let clinicName = "Navjeevan Clinic";
   let latest: { bp_sys: number | null; bp_dia: number | null; hb: number | null; fhr: number | null } | null = null;
 
   if (isDemoActive(cookieStore)) {

@@ -12,7 +12,7 @@ describe("voiceCounselor", () => {
     bpSys: 142,
     bpDia: 92,
     hb: 8.8,
-    clinicName: "MatruSetu District Hospital",
+    clinicName: "Navjeevan District Hospital",
     nextVisitDate: "2026-11-05",
   };
 

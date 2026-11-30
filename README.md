@@ -1,8 +1,8 @@
-# MatruSetu
+# Navjeevan
 
 Assistive pregnancy tracking and OPD digitisation for OB-GYN private practices in India — built for Health-a-thon 2026 (Koita Foundation / IIT Bombay), Maternal & Child Health track, "Patient Follow-up & Continuity of Care."
 
-For a doctor and care team managing dozens to hundreds of active pregnancies, MatruSetu tracks each patient's week-by-week ANC schedule (scans, tests, injections), flags patients who are drifting out of follow-up, and turns photographed OPD case papers, WhatsApp reports and PDFs into one searchable patient timeline.
+For a doctor and care team managing dozens to hundreds of active pregnancies, Navjeevan tracks each patient's week-by-week ANC schedule (scans, tests, injections), flags patients who are drifting out of follow-up, and turns photographed OPD case papers, WhatsApp reports and PDFs into one searchable patient timeline.
 
 ## Stack
 
@@ -30,7 +30,7 @@ npx supabase db push
 
 ### Demo data
 
-`npm run db:seed` creates a demo clinic (`demo.doctor@matrusetu.test` / `DemoClinic123!`) with ~40 synthetic patients spread across trimesters and follow-up states (on track / at risk / lost). Safe to run against a shared project — it no-ops if that clinic already has patients rather than duplicating them. All data is fabricated.
+`npm run db:seed` creates a demo clinic (`demo.doctor@navjeevan.test` / `DemoClinic123!`) with ~40 synthetic patients spread across trimesters and follow-up states (on track / at risk / lost). Safe to run against a shared project — it no-ops if that clinic already has patients rather than duplicating them. All data is fabricated.
 
 ### Scripts
 
@@ -67,7 +67,7 @@ Copy `.env.example` to `.env.local`. Nothing below has an insecure default: if a
 
 ### Demo mode
 
-Demo mode is an explicit server-side opt-in and is **off by default**. With `DEMO_MODE=1` the shared demo login (`demo.doctor@matrusetu.test` / `DemoClinic123!`) works and the app serves a fabricated 10-patient dataset (`lib/demo-data.ts`) instead of Supabase; this also lets it run with no Supabase config at all (offline demo). Edits made in demo mode are kept in a local, gitignored `.matrusetu-demo-store.json`. Without `DEMO_MODE=1` the `matrusetu_demo` cookie is ignored, and missing Supabase config makes the app answer 503 instead of opening up. Use it only on a throwaway deployment.
+Demo mode is an explicit server-side opt-in and is **off by default**. With `DEMO_MODE=1` the shared demo login (`demo.doctor@navjeevan.test` / `DemoClinic123!`) works and the app serves a fabricated 10-patient dataset (`lib/demo-data.ts`) instead of Supabase; this also lets it run with no Supabase config at all (offline demo). Edits made in demo mode are kept in a local, gitignored `.navjeevan-demo-store.json`. Without `DEMO_MODE=1` the `navjeevan_demo` cookie is ignored, and missing Supabase config makes the app answer 503 instead of opening up. Use it only on a throwaway deployment.
 
 ## Deployment
 

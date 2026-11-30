@@ -31,7 +31,7 @@ const devanagari = Noto_Sans_Devanagari({
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await getT();
   return {
-    title: "MatruSetu",
+    title: "Navjeevan",
     description: t("shell.meta.description"),
     manifest: "/manifest.webmanifest",
   };

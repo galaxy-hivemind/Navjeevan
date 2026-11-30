@@ -1,4 +1,4 @@
-# MatruSetu — Security notes
+# Navjeevan — Security notes
 
 Current as of 4 Nov 2026. Verified against the code, not older docs.
 
@@ -8,7 +8,7 @@ Current as of 4 Nov 2026. Verified against the code, not older docs.
 - If `NEXT_PUBLIC_SUPABASE_URL` / `NEXT_PUBLIC_SUPABASE_ANON_KEY` are missing, every path except `/`, `/offline`, `/api/whatsapp` and `/listen/*` returns 503. It never serves the app unauthenticated.
 
 ## Demo mode
-- Opt-in only via server env `DEMO_MODE=1` (`lib/demo.ts`). The `matrusetu_demo` cookie is honoured only when `DEMO_MODE=1`; otherwise it is ignored.
+- Opt-in only via server env `DEMO_MODE=1` (`lib/demo.ts`). The `navjeevan_demo` cookie is honoured only when `DEMO_MODE=1`; otherwise it is ignored.
 - Earlier versions treated the cookie (or missing Supabase config) as a login bypass. That is no longer the case. Never set `DEMO_MODE` in production.
 - With `DEMO_MODE=1` and no `LISTEN_LINK_SECRET`, listen links use a fixed demo-only secret.
 
@@ -29,7 +29,7 @@ Current as of 4 Nov 2026. Verified against the code, not older docs.
 
 ## Offline queue
 - Scope: only two writes can be queued while offline or unreachable: recording a visit and logging a contact (`lib/offlineQueue.ts`, replayed by `components/OfflineSync.tsx`). Nothing else is queued.
-- What is stored: IndexedDB database `matrusetu-offline` in the browser holds, per entry, an id, type, patient id, timestamps/attempt count/last error and a whitelisted set of form fields (visit vitals/notes/dates; contact channel/outcome/reason/notes). This is patient health data at rest on the device, unencrypted, readable by anything running in the app's origin and by anyone with access to the unlocked browser profile. Use clinic devices with a screen lock.
+- What is stored: IndexedDB database `navjeevan-offline` in the browser holds, per entry, an id, type, patient id, timestamps/attempt count/last error and a whitelisted set of form fields (visit vitals/notes/dates; contact channel/outcome/reason/notes). This is patient health data at rest on the device, unencrypted, readable by anything running in the app's origin and by anyone with access to the unlocked browser profile. Use clinic devices with a screen lock.
 - Queued entries are only sent through the normal server actions, so auth, zod validation and RLS apply at replay time exactly as for a live request; the queue grants no new access. `created_by` is whoever is signed in when the entry syncs.
 - Lifetime: an entry is removed once the server accepts it; permanent errors are kept as "failed" until the user retries or discards them. Sign-out (`AppNav`) asks for confirmation if unsynced entries exist and then wipes the queue. If the session simply expires, entries stay until the next sign-in syncs or discards them.
 - Idempotency: each entry's UUID is sent as `client_request_id` (unique partial index on `visits` and `contact_log`); a unique violation on it is treated as already applied. The key is not a secret and does not authorise anything.

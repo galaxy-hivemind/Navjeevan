@@ -117,7 +117,7 @@ export function generateSonogramSvg(title: string, ga: string, efw: string, cali
 
     <!-- Medical Header HUD -->
     <rect x="0" y="0" width="400" height="24" fill="#05070a" fill-opacity="0.95" />
-    <text x="12" y="15" fill="#38bdf8" font-size="10" font-family="monospace" font-weight="bold">MATRUSETU SONO-HUB</text>
+    <text x="12" y="15" fill="#38bdf8" font-size="10" font-family="monospace" font-weight="bold">NAVJEEVAN SONO-HUB</text>
     <text x="160" y="15" fill="#e2e8f0" font-size="9" font-family="monospace">${title.toUpperCase()}</text>
     <text x="388" y="15" fill="#a7f3d0" font-size="9" font-family="monospace" text-anchor="end">GA: ${ga} · EFW: ${efw}</text>
 
@@ -505,7 +505,7 @@ function generateDefaultObstetricData(
       date: "2026-06-15",
       gaWeeks: 8.5,
       findings: "Single live intrauterine pregnancy. Regular cardiac pulsation. Gestational sac well implanted in fundus. Crown-Rump Length (CRL) 19.2 mm. Healthy decidual reaction.",
-      doctorOrLab: "MatruSetu District Sonography Centre",
+      doctorOrLab: "Navjeevan District Sonography Centre",
       isAbnormal: false,
       keyMetrics: [
         { label: "CRL", value: "19.2", unit: "mm" },
@@ -521,7 +521,7 @@ function generateDefaultObstetricData(
       date: "2026-08-20",
       gaWeeks: 19.2,
       findings: "Detailed structural survey shows normal intracranial ventricular anatomy and 4-chamber cardiac view. Both fetal kidneys visualized. Placenta is Posterior, Grade I maturity (no previa). AFI 14.2 cm. EFW 305g.",
-      doctorOrLab: "MatruSetu District Sonography Centre",
+      doctorOrLab: "Navjeevan District Sonography Centre",
       isAbnormal: false,
       keyMetrics: [
         { label: "Placenta", value: "Posterior (Normal)" },

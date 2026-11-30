@@ -28,7 +28,7 @@ export default async function PatientListenPage({
 
   let patient: PatientRecord | null = null;
   let visits: VisitRecord[] = [];
-  let clinicName = "MatruSetu Clinic";
+  let clinicName = "Navjeevan Clinic";
 
   if (isDemo) {
     const demo = getDemoPatientDetail(id);

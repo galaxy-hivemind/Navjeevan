@@ -22,7 +22,7 @@ export interface BotPromptOptions {
 /** Formats an interactive automated WhatsApp reminder with 1/2/3 quick reply prompts */
 export function buildAutomatedReminderMessage(opts: BotPromptOptions): string {
   const lang = opts.lang || "en";
-  const clinic = opts.clinicName || "MatruSetu Clinic";
+  const clinic = opts.clinicName || "Navjeevan Clinic";
   const item = opts.careEventName || (lang === "mr" ? "नियमित तपासणी" : lang === "hi" ? "नियमित जांच" : "ANC checkup");
   const name = opts.patientName;
 
@@ -155,7 +155,7 @@ export async function handleIncomingWhatsAppMessage({
 
   const unknownSender = (error: string): BotProcessResult => ({
     success: false,
-    replyText: "Patient record not found in MatruSetu directory.",
+    replyText: "Patient record not found in Navjeevan directory.",
     actionTaken: "fallback",
     patientId: "",
     patientName: "",
@@ -198,7 +198,7 @@ export async function handleIncomingWhatsAppMessage({
 
   // Get clinic info for context
   const { data: clinic } = await admin.from("clinics").select("name, phone").eq("id", patient.clinic_id).single();
-  const clinicName = clinic?.name || "MatruSetu Clinic";
+  const clinicName = clinic?.name || "Navjeevan Clinic";
 
   if (intent === "confirm") {
     // Patient confirmed visit -> update contact_log with will_visit
@@ -292,21 +292,21 @@ export async function handleIncomingWhatsAppMessage({
         `📋 *${eventName} - पूर्वतयारी माहिती:*\n\n` +
         `• *सोनोग्राफी स्कॅन:* स्कॅनच्या 1 तास आधी 3-4 ग्लास पाणी प्यावे (मूत्राशय भरलेले असल्यास स्पष्ट तपासणी होते).\n` +
         `• *रक्त तपासणी / OGTT:* ग्लुकोज चाचणीसाठी उपाशीपोटी येण्याची गरज नाही.\n` +
-        `• *कागदपत्रे:* आपले मातृसेतु कार्ड, मागील सर्व स्कॅन रिपोर्ट्स व औषध चिठ्ठी सोबत आणा.\n\n` +
+        `• *कागदपत्रे:* आपले नवजीवन कार्ड, मागील सर्व स्कॅन रिपोर्ट्स व औषध चिठ्ठी सोबत आणा.\n\n` +
         `पुष्टी करण्यासाठी *1* दाबा, किंवा कॉल हवा असल्यास *2* दाबा.`;
     } else if (lang === "hi") {
       reply =
         `📋 *${eventName} - तैयारी निर्देश:*\n\n` +
         `• *सोनोग्राफी जांच:* जांच से 1 घंटा पहले 3-4 गिलास पानी पिएं (मूत्राशय भरा होने से स्पष्ट इमेज मिलती है)।\n` +
         `• *रक्त जांच / OGTT:* ग्लूकोज जांच के लिए भूखे पेट आने की आवश्यकता नहीं है।\n` +
-        `• *दस्तावेज:* अपना मातृसेतु कार्ड, पिछली सभी सोनोग्राफी और ब्लड रिपोर्ट्स साथ लाएं।\n\n` +
+        `• *दस्तावेज:* अपना नवजीवन कार्ड, पिछली सभी सोनोग्राफी और ब्लड रिपोर्ट्स साथ लाएं।\n\n` +
         `पुष्टि के लिए *1* लिखें, या कॉल सहायता के लिए *2* लिखें।`;
     } else {
       reply =
         `📋 *${eventName} - Preparation Guidelines:*\n\n` +
         `• *Ultrasound Scans:* Drink 3-4 glasses of water 1 hour prior to scan (moderately full bladder helps soundwave penetration).\n` +
         `• *Glucose Test (OGTT/DIPSI):* Fasting is NOT mandatory for single-step DIPSI.\n` +
-        `• *Documents:* Please bring your MatruSetu ANC card, previous ultrasound films, and current medication.\n\n` +
+        `• *Documents:* Please bring your Navjeevan ANC card, previous ultrasound films, and current medication.\n\n` +
         `Reply *1* to confirm visit, or *2* to request callback.`;
     }
 

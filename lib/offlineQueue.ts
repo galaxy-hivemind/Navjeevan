@@ -76,7 +76,7 @@ export function createMemoryStorage(): QueueStorage {
   };
 }
 
-const DB_NAME = "matrusetu-offline";
+const DB_NAME = "navjeevan-offline";
 const STORE = "queue";
 
 export function createIndexedDbStorage(): QueueStorage {
@@ -316,7 +316,7 @@ export async function flushQueue(
 
 // -------------------------------------------------------- browser singleton
 
-const CHANGE_EVENT = "matrusetu:offline-queue";
+const CHANGE_EVENT = "navjeevan:offline-queue";
 let singleton: OfflineQueue | null = null;
 
 function notifyChange() {

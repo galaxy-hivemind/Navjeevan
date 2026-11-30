@@ -3,9 +3,9 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 
-const dir = fs.mkdtempSync(path.join(os.tmpdir(), "matrusetu-postnatal-"));
+const dir = fs.mkdtempSync(path.join(os.tmpdir(), "navjeevan-postnatal-"));
 const storePath = path.join(dir, "store.json");
-process.env.MATRUSETU_DEMO_STORE_PATH = storePath;
+process.env.NAVJEEVAN_DEMO_STORE_PATH = storePath;
 
 type Demo = typeof import("./demo-data");
 
@@ -13,15 +13,15 @@ type Demo = typeof import("./demo-data");
 async function load(initialFile?: object): Promise<Demo> {
   fs.rmSync(storePath, { force: true });
   if (initialFile) fs.writeFileSync(storePath, JSON.stringify(initialFile));
-  globalThis.__matrusetu_demo_store__ = undefined;
-  globalThis.__matrusetu_demo_snapshot_cache__ = undefined;
-  globalThis.__matrusetu_demo_detail_cache__ = undefined;
+  globalThis.__navjeevan_demo_store__ = undefined;
+  globalThis.__navjeevan_demo_snapshot_cache__ = undefined;
+  globalThis.__navjeevan_demo_detail_cache__ = undefined;
   vi.resetModules();
   return import("./demo-data");
 }
 
 afterAll(() => {
-  globalThis.__matrusetu_demo_store__ = undefined;
+  globalThis.__navjeevan_demo_store__ = undefined;
   fs.rmSync(dir, { recursive: true, force: true });
 });
 

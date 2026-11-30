@@ -20,7 +20,7 @@ Point at another port with `PLAYWRIGHT_BASE_URL=http://localhost:3104` (default 
 
 Env gates and notes:
 
-- `DEMO_MODE=1` is required on the server (signs in through "Demo sign in" and stores data in the local `.matrusetu-demo-store.json`, not Supabase). Each documents run adds demo documents to that store; delete the file to reset.
+- `DEMO_MODE=1` is required on the server (signs in through "Demo sign in" and stores data in the local `.navjeevan-demo-store.json`, not Supabase). Each documents run adds demo documents to that store; delete the file to reset.
 - `RUN_VOICE_E2E=1` also runs the real-Sarvam voice test (asserts 120/80, 58 kg, Hb 10.5). It spends Sarvam credit; without it the API is mocked.
 - `RUN_SCRIBE_E2E=1` enables the existing consultation scribe spec (also paid).
 - Document OCR is real: if `SARVAM_API_KEY` is set on the server the upload calls Sarvam, otherwise the browser falls back to Tesseract. If OCR yields no text, the extracted-values assertion is skipped with an annotation.

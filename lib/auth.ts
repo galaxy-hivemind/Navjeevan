@@ -32,7 +32,7 @@ export const getCurrentUser = cache(async (): Promise<CurrentUser> => {
     return {
       userId: "demo-doctor-id",
       clinicId: "demo-clinic-id",
-      clinicName: "MatruSetu Demo Clinic",
+      clinicName: "Navjeevan Demo Clinic",
       fullName: getDemoDoctorProfile().fullName,
       role: "doctor",
       isDemo: true,

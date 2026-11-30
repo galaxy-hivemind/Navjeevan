@@ -17,7 +17,7 @@ describe("whatsappBot - Automated Reminder Formatting", () => {
       careEventName: "Anomaly scan (TIFFA)",
       reason: "due_soon",
       lang: "en",
-      clinicName: "MatruSetu Clinic",
+      clinicName: "Navjeevan Clinic",
     });
 
     expect(text).toContain("Sunita Mahant");
@@ -34,7 +34,7 @@ describe("whatsappBot - Automated Reminder Formatting", () => {
       careEventName: "सोनोग्राफी",
       reason: "overdue",
       lang: "hi",
-      clinicName: "मातृसेतु क्लिनिक",
+      clinicName: "नवजीवन क्लिनिक",
     });
 
     expect(text).toContain("सुनीता");
@@ -51,7 +51,7 @@ describe("whatsappBot - Automated Reminder Formatting", () => {
       careEventName: "अनामली स्कॅन",
       reason: "due_soon",
       lang: "mr",
-      clinicName: "मातृसेतु दवाखाना",
+      clinicName: "नवजीवन दवाखाना",
     });
 
     expect(text).toContain("अनिता");

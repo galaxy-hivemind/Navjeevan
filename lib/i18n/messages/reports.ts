@@ -170,7 +170,7 @@ export const reports = defineArea({
     "reports.dossier.lowRiskBody": "Normal blood pressure and haemoglobin. Continue routine iron-folic acid and calcium supplementation.",
     "reports.dossier.hotline": "108 ambulance helpline",
     "reports.dossier.asha": "ASHA:",
-    "reports.dossier.footerStamp": "Official PMSMA & Govt. of India Digital Health Passport · Generated via MatruSetu",
+    "reports.dossier.footerStamp": "Official PMSMA & Govt. of India Digital Health Passport · Generated via Navjeevan",
   },
   hi: {
     "reports.charts.loadingAria": "वाइटल्स के रुझान लोड हो रहे हैं",
@@ -339,7 +339,7 @@ export const reports = defineArea({
     "reports.dossier.lowRiskBody": "रक्तचाप और हीमोग्लोबिन सामान्य हैं। नियमित आयरन-फ़ोलिक एसिड और कैल्शियम जारी रखें।",
     "reports.dossier.hotline": "108 एम्बुलेंस हेल्पलाइन",
     "reports.dossier.asha": "ASHA:",
-    "reports.dossier.footerStamp": "आधिकारिक PMSMA एवं भारत सरकार डिजिटल हेल्थ पासपोर्ट · MatruSetu द्वारा तैयार",
+    "reports.dossier.footerStamp": "आधिकारिक PMSMA एवं भारत सरकार डिजिटल हेल्थ पासपोर्ट · Navjeevan द्वारा तैयार",
   },
   mr: {
     "reports.charts.loadingAria": "व्हायटल्सचे कल लोड होत आहेत",
@@ -508,7 +508,7 @@ export const reports = defineArea({
     "reports.dossier.lowRiskBody": "रक्तदाब आणि हिमोग्लोबिन सामान्य आहेत. नियमित आयर्न-फॉलिक अ‍ॅसिड व कॅल्शियम सुरू ठेवा.",
     "reports.dossier.hotline": "108 रुग्णवाहिका हेल्पलाइन",
     "reports.dossier.asha": "ASHA:",
-    "reports.dossier.footerStamp": "अधिकृत PMSMA व भारत सरकार डिजिटल हेल्थ पासपोर्ट · MatruSetu द्वारे तयार",
+    "reports.dossier.footerStamp": "अधिकृत PMSMA व भारत सरकार डिजिटल हेल्थ पासपोर्ट · Navjeevan द्वारे तयार",
   },
 });
 

@@ -1,4 +1,4 @@
-// Read-only smoke test for the API keys and secrets MatruSetu depends on.
+// Read-only smoke test for the API keys and secrets Navjeevan depends on.
 // Usage: npm run smoke:keys   (loads .env, prints names and statuses only, never values)
 import { readFileSync } from "node:fs";
 

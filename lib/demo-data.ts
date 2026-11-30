@@ -153,12 +153,12 @@ export interface DemoStoreState {
   newbornVaccines: DemoNewbornVaccine[];
 }
 
-const STORE_FILE_PATH = process.env.MATRUSETU_DEMO_STORE_PATH ?? path.join(process.cwd(), ".matrusetu-demo-store.json");
+const STORE_FILE_PATH = process.env.NAVJEEVAN_DEMO_STORE_PATH ?? path.join(process.cwd(), ".navjeevan-demo-store.json");
 
 declare global {
-  var __matrusetu_demo_store__: DemoStoreState | undefined;
-  var __matrusetu_demo_snapshot_cache__: { rows: PatientRow[]; today: Date; todayIso: string } | null | undefined;
-  var __matrusetu_demo_detail_cache__: Map<string, { todayIso: string; data: unknown }> | undefined;
+  var __navjeevan_demo_store__: DemoStoreState | undefined;
+  var __navjeevan_demo_snapshot_cache__: { rows: PatientRow[]; today: Date; todayIso: string } | null | undefined;
+  var __navjeevan_demo_detail_cache__: Map<string, { todayIso: string; data: unknown }> | undefined;
 }
 
 const INITIAL_RAW_DEMO_PATIENTS: DemoPatientRaw[] = [
@@ -391,7 +391,7 @@ export const INITIAL_DEMO_DOCUMENTS: DemoDocumentRecord[] = [
     source: "camera",
     storage_path: "demo/opd-register/doc-demo-3.jpg",
     ocr_status: "done",
-    ocr_text: "OPD REGISTER - MATRUSETU CLINIC\nDate: 2026-09-20\n1. Sunita Verma - ANC Checkup - BP 110/70 - Hb 11.2\n2. Kavita Shinde - ANC 34w - Normal\n3. Rekha Patil - First Trimester Intake",
+    ocr_text: "OPD REGISTER - NAVJEEVAN CLINIC\nDate: 2026-09-20\n1. Sunita Verma - ANC Checkup - BP 110/70 - Hb 11.2\n2. Kavita Shinde - ANC 34w - Normal\n3. Rekha Patil - First Trimester Intake",
     created_at: new Date(Date.now() - 3600000 * 6).toISOString(),
     patient_id: null,
   },
@@ -498,8 +498,8 @@ function initFreshStore(): DemoStoreState {
 }
 
 export function getDemoStore(): DemoStoreState {
-  if (globalThis.__matrusetu_demo_store__) {
-    return globalThis.__matrusetu_demo_store__;
+  if (globalThis.__navjeevan_demo_store__) {
+    return globalThis.__navjeevan_demo_store__;
   }
 
   try {
@@ -514,7 +514,7 @@ export function getDemoStore(): DemoStoreState {
         parsed.newborns ??= [];
         parsed.postnatalVisits ??= [];
         parsed.newbornVaccines ??= [];
-        globalThis.__matrusetu_demo_store__ = parsed;
+        globalThis.__navjeevan_demo_store__ = parsed;
         if (applyPostnatalSeed(parsed)) saveDemoStore(parsed);
         return parsed;
       }
@@ -524,13 +524,13 @@ export function getDemoStore(): DemoStoreState {
   }
 
   const fresh = initFreshStore();
-  globalThis.__matrusetu_demo_store__ = fresh;
+  globalThis.__navjeevan_demo_store__ = fresh;
   saveDemoStore(fresh);
   return fresh;
 }
 
 export function saveDemoStore(store: DemoStoreState): void {
-  globalThis.__matrusetu_demo_store__ = store;
+  globalThis.__navjeevan_demo_store__ = store;
   try {
     fs.writeFileSync(STORE_FILE_PATH, JSON.stringify(store, null, 2), "utf8");
   } catch {
@@ -567,9 +567,9 @@ export const RAW_DEMO_PATIENTS: DemoPatientRaw[] = new Proxy([] as DemoPatientRa
 });
 
 export function invalidateDemoCache(): void {
-  globalThis.__matrusetu_demo_snapshot_cache__ = null;
-  if (globalThis.__matrusetu_demo_detail_cache__) {
-    globalThis.__matrusetu_demo_detail_cache__.clear();
+  globalThis.__navjeevan_demo_snapshot_cache__ = null;
+  if (globalThis.__navjeevan_demo_detail_cache__) {
+    globalThis.__navjeevan_demo_detail_cache__.clear();
   }
 }
 
@@ -577,8 +577,8 @@ export function getDemoSnapshot(): { rows: PatientRow[]; today: Date; todayIso: 
   const today = todayInClinicTimezone();
   const todayIso = toISODate(today);
 
-  if (globalThis.__matrusetu_demo_snapshot_cache__ && globalThis.__matrusetu_demo_snapshot_cache__.todayIso === todayIso) {
-    return globalThis.__matrusetu_demo_snapshot_cache__;
+  if (globalThis.__navjeevan_demo_snapshot_cache__ && globalThis.__navjeevan_demo_snapshot_cache__.todayIso === todayIso) {
+    return globalThis.__navjeevan_demo_snapshot_cache__;
   }
 
   const store = getDemoStore();
@@ -652,8 +652,8 @@ export function getDemoSnapshot(): { rows: PatientRow[]; today: Date; todayIso: 
     };
   });
 
-  globalThis.__matrusetu_demo_snapshot_cache__ = { rows, today, todayIso };
-  return globalThis.__matrusetu_demo_snapshot_cache__;
+  globalThis.__navjeevan_demo_snapshot_cache__ = { rows, today, todayIso };
+  return globalThis.__navjeevan_demo_snapshot_cache__;
 }
 
 function computeDemoPatientDetail(id: string, today: Date, todayIso: string) {
@@ -813,17 +813,17 @@ export function getDemoPatientDetail(id: string): DemoPatientDetailResult {
   const today = todayInClinicTimezone();
   const todayIso = toISODate(today);
 
-  if (!globalThis.__matrusetu_demo_detail_cache__) {
-    globalThis.__matrusetu_demo_detail_cache__ = new Map();
+  if (!globalThis.__navjeevan_demo_detail_cache__) {
+    globalThis.__navjeevan_demo_detail_cache__ = new Map();
   }
 
-  const cached = globalThis.__matrusetu_demo_detail_cache__.get(id);
+  const cached = globalThis.__navjeevan_demo_detail_cache__.get(id);
   if (cached && cached.todayIso === todayIso) {
     return cached.data as DemoPatientDetailResult;
   }
 
   const result = computeDemoPatientDetail(id, today, todayIso)!;
-  globalThis.__matrusetu_demo_detail_cache__.set(id, { todayIso, data: result });
+  globalThis.__navjeevan_demo_detail_cache__.set(id, { todayIso, data: result });
   return result;
 }
 

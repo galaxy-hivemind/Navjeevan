@@ -4,9 +4,9 @@ import { defineArea } from "../define";
 // See docs/I18N.md and lib/i18n/GLOSSARY.md.
 export const landing = defineArea({
   en: {
-    "landing.meta.title": "MatruSetu — Antenatal care, organised",
+    "landing.meta.title": "Navjeevan — Antenatal care, organised",
     "landing.meta.description":
-      "MatruSetu helps OB-GYN clinics track every pregnancy's ANC schedule, catch patients who are falling behind, and digitise the OPD register — without the spreadsheets.",
+      "Navjeevan helps OB-GYN clinics track every pregnancy's ANC schedule, catch patients who are falling behind, and digitise the OPD register — without the spreadsheets.",
 
     "landing.nav.signIn": "Sign in",
     "landing.nav.getStarted": "Get started",
@@ -15,19 +15,19 @@ export const landing = defineArea({
     "landing.hero.title": "Every pregnancy, tracked. Every follow-up,",
     "landing.hero.titleAccent": " caught.",
     "landing.hero.body":
-      "MatruSetu is the clinical worklist for OB-GYN practices — automatic ANC schedules from LMP, a risk score for patients who are drifting away, and a digitised OPD register your staff can actually search.",
+      "Navjeevan is the clinical worklist for OB-GYN practices — automatic ANC schedules from LMP, a risk score for patients who are drifting away, and a digitised OPD register your staff can actually search.",
     "landing.cta.create": "Create your clinic account",
     "landing.cta.signIn": "Sign in",
     "landing.cta.demo": "Try the demo",
     "landing.hero.imageAlt":
-      "MatruSetu Today dashboard showing patients due today, a week strip and the follow-up worklist",
+      "Navjeevan Today dashboard showing patients due today, a week strip and the follow-up worklist",
 
     "landing.features.title": "Everything an OPD desk needs, nothing it doesn't",
     "landing.features.body":
-      "MatruSetu replaces the register and the spreadsheet with one worklist doctors and staff both trust.",
+      "Navjeevan replaces the register and the spreadsheet with one worklist doctors and staff both trust.",
     "landing.feature.schedule.title": "Automatic ANC scheduling",
     "landing.feature.schedule.body":
-      "Enter a patient's LMP once and MatruSetu builds her full antenatal care schedule — scans, blood tests, injections, and visits — each one tracked as due, upcoming, or overdue.",
+      "Enter a patient's LMP once and Navjeevan builds her full antenatal care schedule — scans, blood tests, injections, and visits — each one tracked as due, upcoming, or overdue.",
     "landing.feature.risk.title": "Follow-up risk detection",
     "landing.feature.risk.body":
       "Every patient is scored on-track, at-risk, or lost based on overdue critical items and missed contact attempts, so staff know exactly who to chase before a pregnancy falls through the cracks.",
@@ -73,12 +73,12 @@ export const landing = defineArea({
     "landing.final.body":
       "Set up your clinic in minutes. Doctors and staff sign in with their own accounts from day one.",
 
-    "landing.footer": "MatruSetu — antenatal care and OPD digitisation for OB-GYN clinics.",
+    "landing.footer": "Navjeevan — antenatal care and OPD digitisation for OB-GYN clinics.",
   },
   hi: {
-    "landing.meta.title": "MatruSetu — प्रसवपूर्व देखभाल, व्यवस्थित",
+    "landing.meta.title": "Navjeevan — प्रसवपूर्व देखभाल, व्यवस्थित",
     "landing.meta.description":
-      "MatruSetu OB-GYN क्लिनिक को हर गर्भावस्था का ANC शेड्यूल ट्रैक करने, पिछड़ रहे मरीज़ों को पकड़ने और OPD रजिस्टर को डिजिटल बनाने में मदद करता है — स्प्रेडशीट के बिना।",
+      "Navjeevan OB-GYN क्लिनिक को हर गर्भावस्था का ANC शेड्यूल ट्रैक करने, पिछड़ रहे मरीज़ों को पकड़ने और OPD रजिस्टर को डिजिटल बनाने में मदद करता है — स्प्रेडशीट के बिना।",
 
     "landing.nav.signIn": "साइन इन करें",
     "landing.nav.getStarted": "शुरू करें",
@@ -87,19 +87,19 @@ export const landing = defineArea({
     "landing.hero.title": "हर गर्भावस्था पर नज़र। हर फ़ॉलो-अप",
     "landing.hero.titleAccent": " समय पर।",
     "landing.hero.body":
-      "MatruSetu OB-GYN क्लिनिक की क्लिनिकल कार्य-सूची है — LMP से अपने आप बनने वाला ANC शेड्यूल, दूर होते मरीज़ों के लिए जोखिम स्कोर, और डिजिटल OPD रजिस्टर जिसमें आपका स्टाफ़ सचमुच खोज सकता है।",
+      "Navjeevan OB-GYN क्लिनिक की क्लिनिकल कार्य-सूची है — LMP से अपने आप बनने वाला ANC शेड्यूल, दूर होते मरीज़ों के लिए जोखिम स्कोर, और डिजिटल OPD रजिस्टर जिसमें आपका स्टाफ़ सचमुच खोज सकता है।",
     "landing.cta.create": "अपने क्लिनिक का खाता बनाएँ",
     "landing.cta.signIn": "साइन इन करें",
     "landing.cta.demo": "डेमो आज़माएँ",
     "landing.hero.imageAlt":
-      "MatruSetu का आज वाला डैशबोर्ड, जिसमें आज देय मरीज़, सप्ताह की पट्टी और फ़ॉलो-अप कार्य-सूची दिख रही है",
+      "Navjeevan का आज वाला डैशबोर्ड, जिसमें आज देय मरीज़, सप्ताह की पट्टी और फ़ॉलो-अप कार्य-सूची दिख रही है",
 
     "landing.features.title": "OPD डेस्क को जो चाहिए, सब कुछ — और कुछ फ़ालतू नहीं",
     "landing.features.body":
-      "MatruSetu रजिस्टर और स्प्रेडशीट की जगह एक ऐसी कार्य-सूची देता है जिस पर डॉक्टर और स्टाफ़ दोनों भरोसा करते हैं।",
+      "Navjeevan रजिस्टर और स्प्रेडशीट की जगह एक ऐसी कार्य-सूची देता है जिस पर डॉक्टर और स्टाफ़ दोनों भरोसा करते हैं।",
     "landing.feature.schedule.title": "स्वचालित ANC शेड्यूल",
     "landing.feature.schedule.body":
-      "मरीज़ की LMP एक बार दर्ज करें और MatruSetu उसका पूरा प्रसवपूर्व देखभाल शेड्यूल बना देता है — स्कैन, ख़ून की जाँच, इंजेक्शन और विज़िट — हर एक देय, आगामी या विलंबित के रूप में ट्रैक होती है।",
+      "मरीज़ की LMP एक बार दर्ज करें और Navjeevan उसका पूरा प्रसवपूर्व देखभाल शेड्यूल बना देता है — स्कैन, ख़ून की जाँच, इंजेक्शन और विज़िट — हर एक देय, आगामी या विलंबित के रूप में ट्रैक होती है।",
     "landing.feature.risk.title": "फ़ॉलो-अप जोखिम की पहचान",
     "landing.feature.risk.body":
       "विलंबित ज़रूरी चीज़ों और छूटे संपर्क प्रयासों के आधार पर हर मरीज़ को समय पर, जोखिम में या संपर्क टूटा के रूप में दर्शाया जाता है, ताकि स्टाफ़ को पता रहे कि गर्भावस्था हाथ से निकलने से पहले किसे फ़ोन करना है।",
@@ -145,12 +145,12 @@ export const landing = defineArea({
     "landing.final.body":
       "कुछ ही मिनटों में अपना क्लिनिक सेट अप करें। डॉक्टर और स्टाफ़ पहले दिन से अपने-अपने खातों से साइन इन करते हैं।",
 
-    "landing.footer": "MatruSetu — OB-GYN क्लिनिक के लिए प्रसवपूर्व देखभाल और OPD डिजिटलीकरण।",
+    "landing.footer": "Navjeevan — OB-GYN क्लिनिक के लिए प्रसवपूर्व देखभाल और OPD डिजिटलीकरण।",
   },
   mr: {
-    "landing.meta.title": "MatruSetu — प्रसूतीपूर्व काळजी, व्यवस्थित",
+    "landing.meta.title": "Navjeevan — प्रसूतीपूर्व काळजी, व्यवस्थित",
     "landing.meta.description":
-      "MatruSetu OB-GYN क्लिनिकना प्रत्येक गर्भावस्थेचे ANC वेळापत्रक ट्रॅक करण्यास, मागे पडणाऱ्या रुग्णांना ओळखण्यास आणि OPD नोंदवही डिजिटल करण्यास मदत करते — स्प्रेडशीटशिवाय.",
+      "Navjeevan OB-GYN क्लिनिकना प्रत्येक गर्भावस्थेचे ANC वेळापत्रक ट्रॅक करण्यास, मागे पडणाऱ्या रुग्णांना ओळखण्यास आणि OPD नोंदवही डिजिटल करण्यास मदत करते — स्प्रेडशीटशिवाय.",
 
     "landing.nav.signIn": "साइन इन करा",
     "landing.nav.getStarted": "सुरू करा",
@@ -159,19 +159,19 @@ export const landing = defineArea({
     "landing.hero.title": "प्रत्येक गर्भावस्थेवर लक्ष. प्रत्येक पाठपुरावा",
     "landing.hero.titleAccent": " वेळेवर.",
     "landing.hero.body":
-      "MatruSetu ही OB-GYN क्लिनिकची क्लिनिकल कामाची यादी आहे — LMP वरून आपोआप तयार होणारे ANC वेळापत्रक, दूर जाणाऱ्या रुग्णांसाठी जोखीम स्कोअर आणि तुमचा स्टाफ खरोखर शोधू शकेल अशी डिजिटल OPD नोंदवही.",
+      "Navjeevan ही OB-GYN क्लिनिकची क्लिनिकल कामाची यादी आहे — LMP वरून आपोआप तयार होणारे ANC वेळापत्रक, दूर जाणाऱ्या रुग्णांसाठी जोखीम स्कोअर आणि तुमचा स्टाफ खरोखर शोधू शकेल अशी डिजिटल OPD नोंदवही.",
     "landing.cta.create": "तुमच्या क्लिनिकचे खाते तयार करा",
     "landing.cta.signIn": "साइन इन करा",
     "landing.cta.demo": "डेमो वापरून पाहा",
     "landing.hero.imageAlt":
-      "MatruSetu चा आजचा डॅशबोर्ड, ज्यात आज देय रुग्ण, आठवड्याची पट्टी आणि पाठपुरावा कामाची यादी दिसत आहे",
+      "Navjeevan चा आजचा डॅशबोर्ड, ज्यात आज देय रुग्ण, आठवड्याची पट्टी आणि पाठपुरावा कामाची यादी दिसत आहे",
 
     "landing.features.title": "OPD डेस्कला जे हवे ते सर्व — आणि अनावश्यक काहीच नाही",
     "landing.features.body":
-      "MatruSetu नोंदवही आणि स्प्रेडशीटच्या जागी अशी एक कामाची यादी देते, जिच्यावर डॉक्टर आणि स्टाफ दोघेही विश्वास ठेवतात.",
+      "Navjeevan नोंदवही आणि स्प्रेडशीटच्या जागी अशी एक कामाची यादी देते, जिच्यावर डॉक्टर आणि स्टाफ दोघेही विश्वास ठेवतात.",
     "landing.feature.schedule.title": "स्वयंचलित ANC वेळापत्रक",
     "landing.feature.schedule.body":
-      "रुग्णाची LMP एकदा नोंदवा आणि MatruSetu तिचे संपूर्ण प्रसूतीपूर्व काळजीचे वेळापत्रक तयार करते — स्कॅन, रक्त तपासणी, इंजेक्शन आणि भेटी — प्रत्येक गोष्ट देय, आगामी किंवा उशीर झालेली म्हणून ट्रॅक होते.",
+      "रुग्णाची LMP एकदा नोंदवा आणि Navjeevan तिचे संपूर्ण प्रसूतीपूर्व काळजीचे वेळापत्रक तयार करते — स्कॅन, रक्त तपासणी, इंजेक्शन आणि भेटी — प्रत्येक गोष्ट देय, आगामी किंवा उशीर झालेली म्हणून ट्रॅक होते.",
     "landing.feature.risk.title": "पाठपुराव्यातील जोखमीची ओळख",
     "landing.feature.risk.body":
       "उशीर झालेल्या महत्त्वाच्या गोष्टी आणि चुकलेल्या संपर्क प्रयत्नांच्या आधारे प्रत्येक रुग्णाला नियमित, जोखमीत किंवा संपर्क तुटला असे दर्शवले जाते, म्हणजे गर्भावस्था हातातून निसटण्यापूर्वी कोणाला फोन करायचा हे स्टाफला नेमके कळते.",
@@ -217,7 +217,7 @@ export const landing = defineArea({
     "landing.final.body":
       "काही मिनिटांत तुमचे क्लिनिक सेट अप करा. डॉक्टर आणि स्टाफ पहिल्या दिवसापासून आपापल्या खात्यांनी साइन इन करतात.",
 
-    "landing.footer": "MatruSetu — OB-GYN क्लिनिकसाठी प्रसूतीपूर्व काळजी आणि OPD डिजिटायझेशन.",
+    "landing.footer": "Navjeevan — OB-GYN क्लिनिकसाठी प्रसूतीपूर्व काळजी आणि OPD डिजिटायझेशन.",
   },
 });
 

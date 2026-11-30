@@ -66,7 +66,7 @@ export default async function PostnatalSummaryPage({ params }: { params: Promise
 
       <div className="rpt-doc mx-auto max-w-4xl space-y-3 rounded-2xl border border-[var(--color-border)] bg-white p-6 shadow-md sm:p-8 print:max-w-none print:space-y-2 print:rounded-none print:border-none print:p-0 print:shadow-none">
         <header className="rpt-card border-b-2 border-[var(--color-primary)] pb-3">
-          <span className="font-serif text-[20px] font-bold tracking-tight text-[var(--color-primary)]">MATRUSETU</span>
+          <span className="font-serif text-[20px] font-bold tracking-tight text-[var(--color-primary)]">NAVJEEVAN</span>
           <h1 className="mt-0.5 text-[16px] font-semibold text-slate-800">{t("postnatalSummary.title")}</h1>
           <p className="mt-0.5 text-[11px] text-[var(--color-charcoal)]">
             {t("postnatalSummary.subtitle", { clinic })} · {t("postnatalSummary.doctor", { name: me.fullName })}

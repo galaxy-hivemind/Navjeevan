@@ -1,4 +1,4 @@
-# MatruSetu glossary (English / Hindi / Marathi)
+# Navjeevan glossary (English / Hindi / Marathi)
 
 Use these exact terms everywhere so the same concept never has two names on
 screen. If a term you need is missing, add a row here in the same change.
@@ -16,7 +16,7 @@ screen. If a term you need is missing, add a row here in the same change.
 - **Natural over literal:** clinic staff in India already say "ANC", "OPD",
   "scan", "BP", "Hb" in Hindi/Marathi speech, so these stay in Latin letters where
   the table says so. Translate the surrounding sentence, not the acronym.
-- **Keep as-is (never translate):** brand names (MatruSetu, WhatsApp), units
+- **Keep as-is (never translate):** brand names (Navjeevan, WhatsApp), units
   (mmHg, g/dL, bpm, kg, cm, mg, IU), lab/test abbreviations (Hb, OGTT, HbA1c,
   TSH, USG), drug names, and numerals. Numbers always use Latin digits (0-9).
 - **Dates:** use `formatDate(iso, locale)` from `lib/format.ts`; never hand-build.
@@ -30,7 +30,7 @@ screen. If a term you need is missing, add a row here in the same change.
 
 | English | Hindi | Marathi | Note |
 |---|---|---|---|
-| MatruSetu | MatruSetu | MatruSetu | Brand, untranslated |
+| Navjeevan | Navjeevan | Navjeevan | Brand, untranslated |
 | WhatsApp | WhatsApp | WhatsApp | Brand, untranslated |
 | ANC (antenatal care) | ANC (प्रसवपूर्व देखभाल) | ANC (प्रसूतीपूर्व काळजी) | Use "ANC" alone in tight UI |
 | Antenatal visit | प्रसवपूर्व जाँच | प्रसूतीपूर्व तपासणी | |

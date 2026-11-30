@@ -108,7 +108,7 @@ export function MotherHealthCardModal({
                   width={32}
                   height={32}
                   loading="lazy"
-                  alt="MatruSetu"
+                  alt="Navjeevan"
                   className="h-8 w-8 rounded-xl object-cover shadow-xs border border-[#baadca]/40"
                 />
                 <div>

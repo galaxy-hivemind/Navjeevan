@@ -79,7 +79,7 @@ export function generateCounseling(
   const bpSys = data.bpSys ?? 120;
   const bpDia = data.bpDia ?? 80;
   const isHighBp = bpSys >= 140 || bpDia >= 90;
-  const clinic = data.clinicName || "मातृसेतु क्लिनिक";
+  const clinic = data.clinicName || "नवजीवन क्लिनिक";
   const customNote = data.doctorCustomNote?.trim() ? ` ${data.doctorCustomNote.trim()}` : "";
   // Only a signed public link (createListenLink) is ever put in the message.
   // The staff-only /patients/[id]/listen URL needs a login, so it is useless to the mother.
@@ -149,7 +149,7 @@ export function generateCounseling(
       `*⚠️ तुरंत अस्पताल आने के खतरे के लक्षण:*\n• ` + dangerSigns.join("\n• ") + `\n\n` +
       `*📅 अगली जांच:* ${data.nextVisitDate || "नियत समय पर"}\n\n` +
       (listenUrl ? `*🔊 पूरा परामर्श आवाज में सुनने के लिए टैप करें:*\n${listenUrl}\n` : "") +
-      `_मातृसेतु द्वारा स्वचालित मातृत्व स्वास्थ्य सेवा_`;
+      `_नवजीवन द्वारा स्वचालित मातृत्व स्वास्थ्य सेवा_`;
 
     return {
       language: "hi",
@@ -226,7 +226,7 @@ export function generateCounseling(
       `*⚠️ तात्काळ दवाखान्यात येण्याची धोक्याची लक्षणे:*\n• ` + dangerSigns.join("\n• ") + `\n\n` +
       `*📅 पुढील तपासणी:* ${data.nextVisitDate || "नियत वेळेवर"}\n\n` +
       (listenUrl ? `*🔊 संपूर्ण सल्ला आवाजात ऐकण्यासाठी लिंकवर टॅप करा:*\n${listenUrl}\n` : "") +
-      `_मातृसेतु डिजिटल आरोग्य सेवा_`;
+      `_नवजीवन डिजिटल आरोग्य सेवा_`;
 
     return {
       language: "mr",
@@ -380,7 +380,7 @@ export function generateCounseling(
     `*⚠️ Immediate Danger Signs (Red Flags):*\n• ` + dangerSigns.join("\n• ") + `\n\n` +
     `*📅 Next ANC Visit:* ${data.nextVisitDate || "As scheduled"}\n\n` +
       (listenUrl ? `*🔊 Tap here to listen to the audio guidance on your phone:*\n${listenUrl}\n` : "") +
-    `_MatruSetu Digital Maternal Health Platform_`;
+    `_Navjeevan Digital Maternal Health Platform_`;
 
   return {
     language: "en",

@@ -59,7 +59,7 @@ export function NutritionDietModal({
   const generateWhatsAppMessage = () => {
     if (lang === "mr") {
       return (
-        `🥗 *${data.clinicName || "मातृसेतू क्लिनिक"} - गरोदरपणातील पोषण व आहार सल्ला*\n\n` +
+        `🥗 *${data.clinicName || "नवजीवन क्लिनिक"} - गरोदरपणातील पोषण व आहार सल्ला*\n\n` +
         `नमस्ते *${data.patientName} ताई*,\n` +
         `आपला हिमोग्लोबिन (Hb): *${hb} g/dL* (${msgLevel})\n` +
         `सध्याचा टप्पा: *तिमाही ${currentTrimester} (${data.gaWeeks || "—"} आठवडे)*\n\n` +
@@ -73,7 +73,7 @@ export function NutritionDietModal({
       );
     } else if (lang === "hi") {
       return (
-        `🥗 *${data.clinicName || "मातृसेतु क्लिनिक"} - गर्भावस्था पोषण एवं आहार परामर्श*\n\n` +
+        `🥗 *${data.clinicName || "नवजीवन क्लिनिक"} - गर्भावस्था पोषण एवं आहार परामर्श*\n\n` +
         `नमस्ते *${data.patientName} जी*,\n` +
         `आपका हीमोग्लोबिन (Hb): *${hb} g/dL* (${msgLevel})\n` +
         `वर्तमान अवधि: *तिमाही ${currentTrimester} (${data.gaWeeks || "—"} सप्ताह)*\n\n` +
@@ -83,11 +83,11 @@ export function NutritionDietModal({
         `3. *रागी (मडुआ) दलिया/रोटी:* कैल्शियम और आयरन से भरपूर।\n` +
         `4. *नींबू और आंवला:* दाल पर नींबू निचोड़ें, इससे आयरन 3 गुना तेजी से पचता है।\n\n` +
         `⚠️ *जरूरी नियम:* आयरन की गोली चाय या दूध के साथ कभी न लें! कम से कम 1 घंटे का अंतराल रखें।\n\n` +
-        `शुभकामनाएं, ${data.clinicName || "मातृसेतु"}`
+        `शुभकामनाएं, ${data.clinicName || "नवजीवन"}`
       );
     } else {
       return (
-        `🥗 *${data.clinicName || "MatruSetu Clinic"} - Pregnancy Nutrition Guide*\n\n` +
+        `🥗 *${data.clinicName || "Navjeevan Clinic"} - Pregnancy Nutrition Guide*\n\n` +
         `Hello *${data.patientName}*,\n` +
         `Your Hemoglobin (Hb): *${hb} g/dL* (${msgLevel})\n` +
         `Current Stage: *Trimester ${currentTrimester} (${data.gaWeeks || "—"} weeks)*\n\n` +

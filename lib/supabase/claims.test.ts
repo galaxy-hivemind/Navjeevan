@@ -47,7 +47,7 @@ describe("isSupabaseAuthCookie", () => {
   it("matches plain and chunked auth cookies only", () => {
     expect(isSupabaseAuthCookie("sb-abc-auth-token")).toBe(true);
     expect(isSupabaseAuthCookie("sb-abc-auth-token.1")).toBe(true);
-    expect(isSupabaseAuthCookie("matrusetu_locale")).toBe(false);
+    expect(isSupabaseAuthCookie("navjeevan_locale")).toBe(false);
     expect(isSupabaseAuthCookie("auth-token")).toBe(false);
   });
 });

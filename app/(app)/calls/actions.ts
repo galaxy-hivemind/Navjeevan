@@ -250,7 +250,7 @@ export async function dispatchBotReminder(
     careEventName,
     reason,
     lang,
-    clinicName: "MatruSetu Clinic",
+    clinicName: "Navjeevan Clinic",
   });
 
   if (isDemo) {
@@ -269,7 +269,7 @@ export async function dispatchBotReminder(
       careEventName,
       reason,
       lang,
-      clinicName: clinic?.name || "MatruSetu Clinic",
+      clinicName: clinic?.name || "Navjeevan Clinic",
     });
 
     const { error } = await supabase.from("contact_log").insert({
@@ -308,8 +308,8 @@ export async function processBotReply(
     const reply = isDanger
       ? "⚠️ DANGER SIGN ALERT: Please visit the 24x7 emergency maternity unit or call 108 immediately."
       : isConfirm
-      ? "✅ Visit Confirmed: Thank you! Your appointment has been recorded at MatruSetu Clinic."
-      : "🏥 MatruSetu Clinic: Thank you for your message. Our staff will follow up shortly.";
+      ? "✅ Visit Confirmed: Thank you! Your appointment has been recorded at Navjeevan Clinic."
+      : "🏥 Navjeevan Clinic: Thank you for your message. Our staff will follow up shortly.";
     const outcome = isConfirm ? "will_visit" : "reached";
     logDemoContact(patientId, "whatsapp", outcome, `Bot reply (${detectedLang.toUpperCase()}): "${replyText.slice(0, 100)}"`);
     revalidatePath("/calls");

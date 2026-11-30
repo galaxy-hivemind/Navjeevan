@@ -49,7 +49,7 @@ const CHROME: Record<
 > = {
   hi: {
     week: "सप्ताह {n}",
-    defaultClinic: "मातृसेतु क्लिनिक",
+    defaultClinic: "नवजीवन क्लिनिक",
     play: "आवाज़ में परामर्श सुनें",
     pause: "आवाज़ रोकें",
     speaking: "आवाज़ में संदेश चल रहा है…",
@@ -65,7 +65,7 @@ const CHROME: Record<
   },
   mr: {
     week: "आठवडा {n}",
-    defaultClinic: "मातृसेतू क्लिनिक",
+    defaultClinic: "नवजीवन क्लिनिक",
     play: "आवाजात समुपदेशन ऐका",
     pause: "आवाज थांबवा",
     speaking: "संदेश आवाजात ऐकवला जात आहे…",
@@ -97,7 +97,7 @@ const CHROME: Record<
   },
   en: {
     week: "Week {n}",
-    defaultClinic: "MatruSetu Clinic",
+    defaultClinic: "Navjeevan Clinic",
     play: "Listen to the counselling",
     pause: "Pause audio",
     speaking: "Playing the message…",
@@ -276,7 +276,7 @@ export function MotherAudioPlayer({
           )}
           <div className="flex items-center gap-1 text-[11px] font-bold text-[var(--color-primary)] bg-[var(--color-primary)]/10 px-2.5 py-1 rounded-full">
             <Sparkle size={12} weight="fill" />
-            <span>MatruSetu Voice Bridge</span>
+            <span>Navjeevan Voice Bridge</span>
           </div>
         </div>
 

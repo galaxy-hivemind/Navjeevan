@@ -1,6 +1,6 @@
-# MatruSetu project architecture and bug audit
+# Navjeevan project architecture and bug audit
 
-Reviewed on 27 November 2026 against GitHub `main` at `fa76438`, including PR 10's doctor-profile and emailed staff-invitation changes. The repository is named Matruseva; the application calls itself MatruSetu. The requested branch is `div-edit`.
+Reviewed on 27 November 2026 against GitHub `main` at `fa76438`, including PR 10's doctor-profile and emailed staff-invitation changes. The repository is named Matruseva; the application calls itself Navjeevan. The requested branch is `div-edit`.
 
 The reported calendar problem affects both visit entry forms: their date controls were text inputs. This branch restores native date pickers and keeps dates in ISO format through submission. It also removes a configuration default that silently enabled demo sessions and excludes generated browser traces from linting. There are 19 findings below: 3 fixed here and 16 remaining in the repair backlog.
 
@@ -39,7 +39,7 @@ Staff invitation uses Supabase's email invitation flow, a custom invitation emai
 
 There are browser, server-session and service-role Supabase clients under `lib/supabase/`. The service-role client bypasses RLS and is used for staff account administration, signed public counselling pages and the WhatsApp bot. Those callers must perform their own authorization checks.
 
-Demo mode uses fabricated patients and a local `.matrusetu-demo-store.json` file instead of Supabase. It is suitable for local demonstrations, not durable multi-instance storage. After this fix it requires an explicit server `DEMO_MODE=1`; omitting the variable no longer activates it through Next configuration.
+Demo mode uses fabricated patients and a local `.navjeevan-demo-store.json` file instead of Supabase. It is suitable for local demonstrations, not durable multi-instance storage. After this fix it requires an explicit server `DEMO_MODE=1`; omitting the variable no longer activates it through Next configuration.
 
 ### Clinic screens and data
 
@@ -126,4 +126,4 @@ Validation uses placeholder Supabase and speech credentials, mocked voice transc
 
 - Broader production-browser audit: 45 of 47 passed on the first run. The document test's final assertion was scoped to the whole page even though filed documents should remain under Processed; it now checks Inbox removal and Processed presence, and passes. The rapid contact-logging case failed as described in B19, then passed when rerun alongside the corrected document case. All 47 scenarios therefore have passing results across the runs, with B19 retained as a timing-sensitive finding rather than claiming a clean single-run suite.
 - A production screenshot was visually checked: both visit dates display a native calendar icon and the selected follow-up date fits the form.
-- The final production build was also started without demo environment configuration. A forged `matrusetu_demo=1` cookie received a login redirect, and a browser check confirmed that the Demo sign in button was absent. Explicit `DEMO_MODE=1` had already been verified by the demo browser suites.
+- The final production build was also started without demo environment configuration. A forged `navjeevan_demo=1` cookie received a login redirect, and a browser check confirmed that the Demo sign in button was absent. Explicit `DEMO_MODE=1` had already been verified by the demo browser suites.

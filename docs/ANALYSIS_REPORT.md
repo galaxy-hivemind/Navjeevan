@@ -1,4 +1,4 @@
-# MatruSetu — Project Analysis Report
+# Navjeevan — Project Analysis Report
 
 > **Superseded.** See `README.md` and `docs/SECURITY.md` for the current state. Items below describing the demo-cookie authentication bypass (and "Not yet done: WhatsApp bot", the 62-test count, 4 migrations and the 5000-row visits limit) are no longer accurate. The report is kept unchanged below as history.
 
@@ -7,7 +7,7 @@
 Factual summary of what changed since the 2 Oct 2026 review, verified against the code.
 
 **Security hardening**
-- Demo mode is now an explicit opt-in (`DEMO_MODE=1`). The `matrusetu_demo` cookie is only honoured with it, and missing Supabase config no longer opens the app: it returns 503 except `/`, `/offline`, `/listen/*` and `/api/whatsapp`.
+- Demo mode is now an explicit opt-in (`DEMO_MODE=1`). The `navjeevan_demo` cookie is only honoured with it, and missing Supabase config no longer opens the app: it returns 503 except `/`, `/offline`, `/listen/*` and `/api/whatsapp`.
 - WhatsApp webhook: `WHATSAPP_VERIFY_TOKEN` has no default, and POST requires a valid `X-Hub-Signature-256` (`WHATSAPP_APP_SECRET`).
 - New signed, expiring (14-day) public listen links for mothers (`lib/listenLink.ts`, `app/listen/[token]`, `LISTEN_LINK_SECRET`), with no-referrer / noindex / no-store headers.
 - CI now fails on high/critical advisories in production dependencies; `npm audit --omit=dev` currently reports 0 vulnerabilities.
@@ -58,7 +58,7 @@ Factual summary of what changed since the 2 Oct 2026 review, verified against th
 **Modified files (10):**
 - `app/(app)/patients/[id]/page.tsx` — Added MotherHealthCardButton, demo mode data path
 - `app/(app)/patients/page.tsx` — Added ScanQRCardButton to patients list header
-- `app/(auth)/actions.ts` — Demo login via cookie (`matrusetu_demo=1`)
+- `app/(auth)/actions.ts` — Demo login via cookie (`navjeevan_demo=1`)
 - `app/(auth)/login/page.tsx` — Pre-filled demo credentials
 - `components/AppNav.tsx` — Added `/scan` nav entry with QR icon
 - `lib/auth.ts` — Demo-mode bypass returning mock `Dr. Demo` user
