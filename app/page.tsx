@@ -40,10 +40,10 @@ const FEATURES = [
 ] as const;
 
 const SHOWCASE = [
-  { src: "/marketing/screenshot-today-720.webp", key: "today" },
-  { src: "/marketing/screenshot-calls-720.webp", key: "calls" },
-  { src: "/marketing/screenshot-patient-detail-720.webp", key: "detail" },
-  { src: "/marketing/screenshot-patients-720.webp", key: "patients" },
+  { src: "/marketing/nj-today-720.webp", key: "today" },
+  { src: "/marketing/nj-calls-720.webp", key: "calls" },
+  { src: "/marketing/nj-patient-detail-720.webp", key: "detail" },
+  { src: "/marketing/nj-patients-720.webp", key: "patients" },
 ] as const;
 
 export default async function LandingPage() {
@@ -125,7 +125,7 @@ export default async function LandingPage() {
           <Reveal delay={150} className="mx-auto mt-16 max-w-4xl">
             <BrowserFrame>
               <Image
-                src="/marketing/screenshot-today-958.webp"
+                src="/marketing/nj-today-958.webp"
                 alt={t("landing.hero.imageAlt")}
                 width={958}
                 height={958}
