@@ -1,141 +1,384 @@
-# Navjeevan
+<div align="center">
 
-Assistive pregnancy tracking and OPD digitisation for OB-GYN private practices in India — built for Health-a-thon 2026 (Koita Foundation / IIT Bombay), Maternal & Child Health track, "Patient Follow-up & Continuity of Care."
+<img src="./public/logo-full.png" alt="Navjeevan — Care Today. Healthier Tomorrow." width="620" />
 
-For a doctor and care team managing dozens to hundreds of active pregnancies, Navjeevan tracks each patient's week-by-week ANC schedule (scans, tests, injections), flags patients who are drifting out of follow-up, and turns photographed OPD case papers, WhatsApp reports and PDFs into one searchable patient timeline.
+<br />
 
-## Stack
+### A quiet, capable assistant for the people who look after mothers.
 
-- Next.js (App Router) + TypeScript, Tailwind v4
-- Supabase (Postgres, Auth, Storage, RLS)
-- Tesseract.js (in-browser OCR) + pdfjs-dist
-- Vitest (unit) + Playwright (e2e)
+Navjeevan turns a clinic's paper registers, scattered scans and memory-based follow-ups
+into one calm, searchable, multilingual workspace — from the first booking visit
+to the baby's six-week check.
 
-## Getting started
+<br />
 
-```bash
-npm install
-cp .env.example .env.local   # fill in your Supabase project's URL + keys
-npm run dev
+![Next.js](https://img.shields.io/badge/Next.js-16-000000?logo=nextdotjs&logoColor=white)
+![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)
+![Tailwind](https://img.shields.io/badge/Tailwind-4-06B6D4?logo=tailwindcss&logoColor=white)
+![Supabase](https://img.shields.io/badge/Supabase-Postgres%20%2B%20Auth-3FCF8E?logo=supabase&logoColor=white)
+![PWA](https://img.shields.io/badge/PWA-offline%20ready-5A0FC8?logo=pwa&logoColor=white)
+![Languages](https://img.shields.io/badge/UI-English%20%C2%B7%20%E0%A4%B9%E0%A4%BF%E0%A4%A8%E0%A5%8D%E0%A4%A6%E0%A5%80%20%C2%B7%20%E0%A4%AE%E0%A4%B0%E0%A4%BE%E0%A4%A0%E0%A5%80-8B5CF6)
+![Tests](https://img.shields.io/badge/unit%20tests-500%20passing-2EA44F)
+
+**[Live demo](https://navjeevan-three.vercel.app)** &nbsp;·&nbsp; **[What it does](#-what-it-does)** &nbsp;·&nbsp; **[Run it](#-run-it-locally)** &nbsp;·&nbsp; **[Deploy it](#-deploy-it)** &nbsp;·&nbsp; **[How it is built](#-how-it-is-built)**
+
+</div>
+
+---
+
+## ✨ The idea
+
+A busy obstetric clinic in India runs on handwritten registers, photocopied lab reports and a doctor's
+memory of *who was supposed to come back last week*. Mothers slip through the gaps — not from neglect, but
+because nothing in the room is built to notice a missed visit.
+
+Navjeevan is built to notice.
+
+You enter a mother's last menstrual period once. From that single date the app lays out her entire
+antenatal journey, watches the calendar on her behalf, and each morning shows the clinic exactly who needs
+a call, who is drifting away, and who needs a closer look. When the baby arrives, the same care continues
+for both of them through the first six weeks.
+
+> **Assistive, never authoritative.** Every flag, score and suggestion in Navjeevan is a prompt for a
+> clinician's judgement — not a diagnosis. See [A note on clinical use](#-a-note-on-clinical-use).
+
+---
+
+## 🌸 What it does
+
+### 🗓️ A morning that plans itself
+
+The **Today** screen is the clinic's front door.
+
+- A **week strip** shows how many mothers are due on each coming day, one tap away from that day's list.
+- The **worklist** ranks patients by what needs attention — overdue, at risk, due today — with filters to
+  slice it any way you like.
+- **Clinic overview** cards summarise ANC compliance, contact success, active cohort by trimester and
+  deliveries this month.
+- **Expected deliveries** and **postnatal visits due** are surfaced so nothing near term is forgotten.
+- **Quick actions** to register a patient, open the call queue, or record a delivery.
+- A **command palette** (press <kbd>⌘</kbd>/<kbd>Ctrl</kbd> + <kbd>K</kbd>) finds any patient by name, phone or clinic number.
+
+### 🤰 The antenatal journey, automated
+
+| | |
+|---|---|
+| **Register once** | Enter the LMP and the full schedule — booking labs, dating and NT scans, the anomaly scan, Td and Tdap, OGTT, Anti-D for Rh-negative mothers, growth scans — is generated with a due window for every item. |
+| **Correct without fear** | Got the LMP or Rh status wrong? Correct it and the schedule is recalculated and reconciled against what already exists — dates shift, items that no longer apply are dropped, nothing is wiped. |
+| **Visit by visit** | Record vitals, findings and notes in a split-screen workspace beside the mother's history. Trend charts plot blood pressure, haemoglobin and foetal heart rate over time. |
+| **Intake questionnaire** | A structured obstetric history aligned with MoHFW high-risk criteria — previous caesareans, multiple pregnancy, chronic conditions, HIV / syphilis / Hep B status, height and booking weight — that feeds risk flags automatically. |
+| **Clinical flags** | Rule-based prompts for raised blood pressure, anaemia, abnormal foetal heart rate, maternal age, Rh status and more, graded *critical · warning · info*. |
+| **Follow-up risk** | Every mother is quietly scored **on track → at risk → lost to follow-up** from overdue critical events and recent unanswered calls. The thresholds are yours to tune. |
+| **Delivery & closure** | Record the delivery outcome — or close a pregnancy for any other reason — and the mother moves on gracefully. |
+
+### 👶 After the birth: mother and baby together
+
+Navjeevan keeps going for the first **42 days**.
+
+- Up to **three babies** per delivery, each with birth weight, sex, gestational age and NICU flag.
+- Joint **postnatal checks** on day 3, 7, 14 and 42 — mother and every baby seen in one visit.
+- **Birth-dose vaccines** per baby under India's UIP — Hepatitis B, OPV-0 and BCG — marked done when given or
+  noted as given elsewhere.
+- Visits that have been superseded are marked *missed* rather than nagging forever.
+- A printable **postnatal summary** for the mother's file. Full contract in [`docs/POSTNATAL.md`](docs/POSTNATAL.md).
+
+### 📞 A call queue that closes the loop
+
+- Everyone who needs contact, in one list, filterable by overdue / at risk / lost.
+- **One-tap WhatsApp or phone** links with a message already written in the mother's language.
+- Log every attempt — reached, no answer, wrong number, rescheduled — so risk scoring stays honest.
+- Log in **batches** after a round of calls.
+- **Per-clinic message templates** that the clinic can rewrite.
+- A built-in **WhatsApp bot simulator** to see exactly how the automated replies behave before going live.
+
+### 📄 Documents that read themselves
+
+Photograph a lab report or scan an old register page and Navjeevan:
+
+1. **Reads it** — handwriting through Sarvam Document AI when configured, falling back to on-device
+   Tesseract OCR; PDFs with a text layer are read directly.
+2. **Keeps the original** — your colour scan is the clinical record; the enhanced copy used for OCR is never stored.
+3. **Extracts the values** it finds (haemoglobin, glucose, thyroid and so on) so they can be reviewed.
+4. **Assigns** the document to a patient and makes the full text **searchable** across the clinic.
+
+The **OPD register** view turns a day's paper register into rows you can search instead of squint at.
+
+### 🎙️ Voice, in the languages mothers actually speak
+
+- **Voice-to-vitals** — dictate readings in English, Hindi, Marathi or Hinglish and watch them fill the visit form.
+- **Consultation scribe** — record the consultation, transcribe it with Sarvam, then summarise with Gemini.
+  The summary model **never sees the raw transcript**: names, phone numbers, Aadhaar-style digit runs and
+  place words are stripped on the server first.
+- **Voice counselling** — generates a counselling script for the mother in Hindi, Marathi, Gujarati or English,
+  from her own record. The doctor can send her a **signed, expiring listen link** — no login needed for her.
+- **Nutrition & diet guide** — trimester-aware guidance ready to share on WhatsApp.
+
+### 🪪 Cards, QR codes and reports
+
+- A printable **mother-and-child health card** with a QR code.
+- A **reception scanner** (`/scan`) that opens a record from the camera, an uploaded image or a typed ID.
+- A **one-page patient report** formatted for print — the document a referral hospital actually wants to receive.
+
+### ⚙️ Settings that respect how each clinic works
+
+Clinic details · the antenatal schedule template (add, remove, retime items) · risk thresholds ·
+message templates · doctor profile and qualifications · **staff invitations by email** (doctors invite,
+staff set their own password) · a recorded **clinical sign-off** of the protocol defaults.
+
+### 🌍 Three languages, end to end
+
+The entire interface — landing page to print reports — is available in **English, हिन्दी and मराठी**,
+switchable any time. Catalogues are type-checked for key parity, so a missing translation is a build error,
+not a blank space. Details in [`docs/I18N.md`](docs/I18N.md).
+
+### 📶 Built for patchy connectivity
+
+Navjeevan installs as an app on a phone or desktop and keeps working when the signal does not:
+
+- Visits and call logs recorded offline are **queued on the device** and replayed when the connection returns,
+  with retry and discard controls for anything that fails.
+- Every queued write carries an **idempotency key**, so a retry can never create a duplicate.
+- Previously opened pages stay cached, and a friendly offline page covers the rest.
+
+---
+
+## 🔐 Safe by design
+
+| | |
+|---|---|
+| **Row-level security everywhere** | Every table is scoped to the signed-in user's clinic inside Postgres itself — not just in application code. Doctor-only operations are checked again at the database. |
+| **Minimal use of privileged access** | The service-role key is confined to three server-side jobs: the WhatsApp webhook, the public listen page, and staff invitations. |
+| **Signed, expiring links** | Mother-facing listen links are HMAC-signed, valid for 14 days, and served with `no-referrer`, `noindex` and `no-store`. |
+| **Verified webhook** | WhatsApp callbacks must carry a valid `X-Hub-Signature-256`, compared in constant time. |
+| **De-identified AI** | Names and identifiers are scrubbed before any transcript reaches a language model. |
+| **Fails closed** | Missing configuration returns an error — never an open door. Demo access is opt-in and off by default. |
+
+Full threat notes and known caveats live in [`docs/SECURITY.md`](docs/SECURITY.md).
+
+---
+
+## 🧱 How it is built
+
+```mermaid
+flowchart LR
+    subgraph Device["📱 Phone / Desktop (PWA)"]
+        UI["React 19 UI<br/>Hindi · Marathi · English"]
+        SW["Service worker<br/>Serwist"]
+        Q[("Offline queue<br/>IndexedDB")]
+        OCRL["Tesseract OCR<br/>on-device"]
+    end
+
+    subgraph Vercel["▲ Vercel · Mumbai"]
+        NX["Next.js 16<br/>Server Components + Actions"]
+        API["API routes<br/>ocr · voice-vitals · consultations · whatsapp"]
+    end
+
+    subgraph Supabase["🟢 Supabase"]
+        AUTH["Auth<br/>email · Google"]
+        DB[("Postgres + RLS")]
+        ST[("Storage<br/>clinic-scoped")]
+    end
+
+    subgraph Partners["External services"]
+        SAR["Sarvam<br/>speech + document AI"]
+        GEM["Gemini<br/>summaries"]
+        WA["WhatsApp<br/>Cloud API"]
+    end
+
+    UI <--> SW
+    UI --> Q
+    UI --> OCRL
+    UI <--> NX
+    Q -. "replays when online" .-> NX
+    NX <--> AUTH
+    NX <--> DB
+    NX <--> ST
+    NX --> API
+    API --> SAR
+    API --> GEM
+    WA <--> API
 ```
 
-### Database
+### The stack
 
-Migrations live in `supabase/migrations/`. Against a linked Supabase project:
+| Layer | Choice |
+|---|---|
+| Framework | **Next.js 16** (App Router, Server Components, Server Actions, webpack build) with **React 19** |
+| Language | **TypeScript 5**, validated at the edges with **Zod 4** |
+| Styling | **Tailwind CSS 4** on a custom plum-and-cream design system in [`design-system/`](design-system) |
+| Data | **Supabase** — Postgres with row-level security, Auth, and Storage |
+| Forms | React Hook Form |
+| Offline | **Serwist** service worker + an IndexedDB write queue |
+| Documents | Tesseract.js, PDF.js, Sarvam Document AI |
+| Scanning & cards | html5-qrcode, qrcode |
+| Dates | date-fns / date-fns-tz, with IST-aware "today" computed in the database |
+| Icons | Phosphor |
+| Quality | Vitest, Testing Library, Playwright, ESLint |
 
-```bash
-npx supabase link --project-ref <your-project-ref>
-npx supabase db push
+### The map
+
+```text
+app/
+├─ (app)/        signed-in product: today · patients · calls · documents · opd · scan · settings
+├─ (auth)/       login · signup · onboarding · password recovery
+├─ api/          ocr · voice-vitals · consultations/upload · whatsapp/webhook
+├─ auth/         OAuth callback · staff-invite acceptance
+├─ listen/       public, token-signed counselling page for mothers
+└─ offline/      fallback page for the service worker
+components/      UI, grouped by feature (today · postnatal · settings · auth · charts · marketing)
+lib/             domain logic — pregnancy maths, risk, clinical flags, protocols, postnatal, OCR,
+                 consultation scribe, de-identification, WhatsApp bot, offline queue, i18n catalogues
+supabase/        migrations (schema, RLS, views, functions) and the staff-invite email template
+design-system/   tokens and Tailwind theme
+e2e/             Playwright specs
+docs/            I18N · POSTNATAL · SECURITY · analysis notes
 ```
 
-### Demo data
+---
 
-`npm run db:seed` creates a demo clinic (`demo.doctor@navjeevan.test` / `DemoClinic123!`) with ~40 synthetic patients spread across trimesters and follow-up states (on track / at risk / lost). Safe to run against a shared project — it no-ops if that clinic already has patients rather than duplicating them. All data is fabricated.
+## 🚀 Run it locally
 
-### Scripts
+**You need** Node.js 20+, npm, and a free [Supabase](https://supabase.com) project — or skip Supabase
+entirely and use the offline demo below.
 
-| Command | What it does |
+### Fastest path — the offline demo
+
+No accounts, no keys. Everything runs on built-in fake data.
+
+```bash
+git clone https://github.com/galaxy-hivemind/Navjeevan.git
+cd Navjeevan
+npm ci
+DEMO_MODE=1 npm run dev
+```
+
+Open <http://localhost:3000> and press **Try the demo**. Edits are saved to a local, git-ignored file.
+
+### The real thing — with Supabase
+
+1. **Create a Supabase project**, then copy its URL, anon/publishable key and service-role/secret key from
+   *Project Settings → API*.
+2. **Configure the environment**
+
+   ```bash
+   cp .env.example .env.local
+   ```
+
+   Fill in the values below, and generate the link secret with `openssl rand -base64 32`.
+
+3. **Create the database**
+
+   ```bash
+   npx supabase login
+   npx supabase link --project-ref <your-project-ref>
+   npx supabase db push --remote
+   ```
+
+4. **Add sample data** *(optional)* — a demo clinic with a doctor and 40 synthetic patients:
+
+   ```bash
+   npm run db:seed
+   ```
+
+5. **Start**
+
+   ```bash
+   npm run dev
+   ```
+
+### Environment variables
+
+| Variable | Needed for | Notes |
+|---|---|---|
+| `NEXT_PUBLIC_SUPABASE_URL` | everything | Without it (or the key below) the app answers 503 |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | everything | Safe for the browser; RLS does the guarding |
+| `SUPABASE_SERVICE_ROLE_KEY` | webhook, listen page, staff invites | **Server only.** Never expose it |
+| `NEXT_PUBLIC_SITE_URL` | auth redirects, links sent to mothers | Your deployed origin |
+| `LISTEN_LINK_SECRET` | mother-facing listen links | Rotating it invalidates every link already sent |
+| `WHATSAPP_VERIFY_TOKEN`, `WHATSAPP_APP_SECRET` | WhatsApp webhook | Optional feature |
+| `WHATSAPP_API_TOKEN`, `WHATSAPP_PHONE_NUMBER_ID` | sending bot replies | Optional; without them the bot only records outcomes |
+| `SARVAM_API_KEY` | speech-to-text, handwriting OCR | Optional; OCR falls back to on-device Tesseract |
+| `GEMINI_API_KEY` | consultation summaries | Optional |
+| `DEMO_MODE` | offline fake-data demo | `1` to enable. **Never in production** |
+| `SHOW_DEMO_LOGIN` | one-click demo button on a real deployment | `1` to enable; signs in as the seeded demo doctor |
+
+### Everyday commands
+
+| Command | Does |
 |---|---|
-| `npm run dev` | Start the dev server |
-| `npm run build` | Production build (`next build --webpack`; Serwist's service worker needs webpack, not Turbopack) |
-| `npm start` | Serve the production build |
-| `npm run lint` | ESLint |
-| `npm run typecheck` | `next typegen` then `tsc --noEmit` |
-| `npm test` / `npm run test:watch` | Unit tests (Vitest; 14 files, 95 tests) |
-| `npm run db:validate` | Offline SQL syntax check for migrations |
-| `npm run db:seed` | Seed a demo clinic with synthetic patients (needs `SUPABASE_SERVICE_ROLE_KEY`) |
-| `npm run smoke:keys` | Read-only check that Supabase (anon, service role), Gemini (each model in `lib/consultation.ts`), Sarvam and optional WhatsApp Graph credentials work, and that `LISTEN_LINK_SECRET`, `WHATSAPP_APP_SECRET`, `WHATSAPP_VERIFY_TOKEN` and `NEXT_PUBLIC_SITE_URL` are set sensibly. Prints names and statuses only; exits 1 if a required check fails |
-| `npm run test:e2e` | Playwright golden-path test (needs a running dev server + live Supabase credentials — not run in CI, see `playwright.config.ts`) |
+| `npm run dev` | Development server |
+| `npm run build` · `npm start` | Production build and server |
+| `npm test` · `npm run test:watch` | Unit tests |
+| `npm run test:e2e` | Playwright end-to-end tests ([setup notes](e2e/README.md)) |
+| `npm run lint` · `npm run typecheck` | Static checks |
+| `npm run db:validate` | Parse every migration with the real Postgres parser |
+| `npm run db:seed` | Seed the demo clinic |
+| `npm run smoke:keys` | Read-only check that your API keys work |
 
-CI (`.github/workflows/ci.yml`) runs lint, typecheck, unit tests, `db:validate`, `npm audit --omit=dev --audit-level=high` (fails on high/critical advisories) and a production build.
+---
 
-## Environment variables
+## ☁️ Deploy it
 
-Copy `.env.example` to `.env.local`. Nothing below has an insecure default: if a required value is missing the related feature fails closed.
+Navjeevan is made for [Vercel](https://vercel.com); `vercel.json` already pins the Mumbai region.
 
-| Variable | Required | Scope | Purpose |
-|---|---|---|---|
-| `NEXT_PUBLIC_SUPABASE_URL` | Yes | Public | Supabase project URL. If this or the anon key is missing, the app returns 503 (except `/`, `/offline`, `/listen/*`, `/api/whatsapp`) |
-| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Yes | Public | Supabase anon key (all access is gated by RLS) |
-| `SUPABASE_SERVICE_ROLE_KEY` | Yes | **Server-only** | Bypasses RLS. Used only by the WhatsApp bot/webhook, the public listen page and staff invites. Never prefix with `NEXT_PUBLIC_` |
-| `NEXT_PUBLIC_SITE_URL` | Yes | Public | Deployed origin; used for auth redirects and the links sent to mothers |
-| `LISTEN_LINK_SECRET` | Yes (production) | **Server-only** | HMAC key for the signed `/listen/<token>` links. No default; link creation and verification fail closed without it. Generate with `openssl rand -base64 32`. Rotating it invalidates every link already sent |
-| `WHATSAPP_VERIFY_TOKEN` | For the webhook | **Server-only** | Any long random string; must match what you enter in Meta's webhook setup. No default |
-| `WHATSAPP_APP_SECRET` | For the webhook | **Server-only** | Meta app secret; used to verify `X-Hub-Signature-256` on every POST. No default; POST returns 503 without it |
-| `WHATSAPP_API_TOKEN`, `WHATSAPP_PHONE_NUMBER_ID` | Optional | **Server-only** | If both are set, bot replies are sent back through the Graph API; otherwise the webhook only records the outcome |
-| `DEMO_MODE` | Optional | **Server-only** | `1` enables demo mode (below). Leave unset in production |
+1. **Apply migrations first** — `npx supabase db push --remote`. Ship the database before the code that needs it.
+2. **Import the repository** at vercel.com/new. Next.js is detected automatically.
+3. **Add the environment variables** above (production scope). Set `NEXT_PUBLIC_SITE_URL` to the deployed address.
+4. **Tell Supabase where you live** — in *Authentication → URL Configuration* set the **Site URL** to your
+   address and add `https://<your-domain>/**` and `https://<your-domain>/auth/staff-invite` as **Redirect URLs**.
+5. **Optional extras**
+   - **Google sign-in** — enable the provider in Supabase; in Google Cloud, set the authorised redirect URI to
+     `https://<project-ref>.supabase.co/auth/v1/callback`.
+   - **Staff invitation emails** — configure custom SMTP in Supabase and paste
+     [`supabase/templates/staff-invite.html`](supabase/templates/staff-invite.html) as the *Invite user* template.
+   - **WhatsApp** — in Meta's console, point the webhook at `https://<your-domain>/api/whatsapp/webhook`, use your
+     verify token, and subscribe to `messages`.
 
-### Demo mode
+> 💡 Newer Supabase projects no longer grant API roles access to new tables automatically.
+> The migration `20261129000000_grant_table_privileges.sql` handles this; row-level security still decides which rows anyone can see.
 
-Demo mode is an explicit server-side opt-in and is **off by default**. With `DEMO_MODE=1` the shared demo login (`demo.doctor@navjeevan.test` / `DemoClinic123!`) works and the app serves a fabricated 10-patient dataset (`lib/demo-data.ts`) instead of Supabase; this also lets it run with no Supabase config at all (offline demo). Edits made in demo mode are kept in a local, gitignored `.navjeevan-demo-store.json`. Without `DEMO_MODE=1` the `navjeevan_demo` cookie is ignored, and missing Supabase config makes the app answer 503 instead of opening up. Use it only on a throwaway deployment.
+---
 
-## Deployment
+## 🧪 Quality
 
-**Apply database migrations before deploying new code.** In particular `20261104000000_latest_visits_view.sql` creates the `latest_visits` view and `20261105000000_client_request_id.sql` adds the idempotency column the offline queue relies on. The view is what the dashboard snapshot reads; if the code ships first, the snapshot silently shows no latest visits (no error). Run `npx supabase db push` first, then deploy.
+- **500 unit tests** across 34 files cover the clinical rules, schedule maths, risk scoring, postnatal windows,
+  de-identification, signed links, the offline queue and the WhatsApp bot.
+- **12 Playwright specs** walk real journeys: signing in, registering a patient, recording visits, the call queue,
+  documents, printing, voice features and API guards.
+- Accessible by default: WCAG AA colour contrast and 44-pixel touch targets.
+- Migrations are parsed by the genuine Postgres parser (`npm run db:validate`).
 
-The app deploys to [Vercel](https://vercel.com) with no extra config — it auto-detects Next.js and runs `npm run build` (which already targets webpack, required by Serwist's PWA build; see `next.config.ts`).
+---
 
-1. Import the GitHub repo at vercel.com/new.
-2. Set these environment variables in the Vercel project (Settings → Environment Variables), same values as `.env.local`:
-   - `NEXT_PUBLIC_SUPABASE_URL`
-   - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
-   - `SUPABASE_SERVICE_ROLE_KEY` (server-only — never prefix with `NEXT_PUBLIC_`)
-   - `NEXT_PUBLIC_SITE_URL` — set to the deployed URL (e.g. `https://your-app.vercel.app`)
-   - `LISTEN_LINK_SECRET` — `openssl rand -base64 32`
-   - `WHATSAPP_VERIFY_TOKEN` and `WHATSAPP_APP_SECRET` if you enable the webhook (optionally `WHATSAPP_API_TOKEN` + `WHATSAPP_PHONE_NUMBER_ID`)
-   - Do **not** set `DEMO_MODE` in production.
-3. In the Supabase dashboard, under Authentication → URL Configuration, add the deployed URL to both **Site URL** and **Redirect URLs** — otherwise auth callbacks (email confirmation, Google OAuth, staff invite links) resolve to `localhost`.
-4. If using Google sign-in, the Google Cloud OAuth client's authorized redirect URI must be your Supabase project's callback (`https://<project-ref>.supabase.co/auth/v1/callback`), not the app's own domain — this doesn't change when you deploy.
+## 🩺 A note on clinical use
 
-5. WhatsApp webhook (optional): in the Meta developer console open WhatsApp → Configuration, set the callback URL to `https://<your-domain>/api/whatsapp/webhook`, enter the same value as `WHATSAPP_VERIFY_TOKEN` as the verify token, and subscribe to the `messages` field. Copy the app secret (App Settings → Basic) into `WHATSAPP_APP_SECRET`. Redeploy after changing env vars, then click "Verify and save" in Meta.
+Navjeevan supports — and does not replace — clinical judgement.
 
-For staff invitations, enable custom SMTP in Supabase Auth and add `https://<your-domain>/auth/staff-invite` to the redirect allowlist. Use [the invitation template](supabase/templates/staff-invite.html) as the hosted **Invite user** email body. The recipient accepts the invitation in their own browser and sets their password. Apply `20261127000000_doctor_professional_details.sql` to enable saving degrees and years of experience in live profiles.
+- Flags and risk levels are **assistive prompts**, using common WHO, FOGSI and MoHFW thresholds.
+- The default schedule windows and follow-up thresholds still need **sign-off from your clinical lead**; the app
+  records that sign-off once it is given.
+- Hindi and Marathi wording has **not yet been reviewed by clinicians or native-speaker reviewers**. Do that before
+  patient-facing use.
+- De-identification of consultation transcripts matches names in the record, not every name a patient might
+  mention. Add a stronger multilingual pass before running it on real patients.
+- Proactive outbound WhatsApp reminders require Meta Business verification; until then staff send messages with the one-tap link.
 
-## Features
+---
 
-Auth/onboarding (email/password + Google OAuth), patient registration with auto-generated ANC schedules, patient edit with LMP correction and schedule regeneration, visit recording, delivery outcome and pregnancy closure, a "Today" command centre and patient registry with risk/clinical-alert filters, the follow-up call queue (WhatsApp/tel links, per-clinic templates, contact logging, batch logging), document capture with in-browser OCR and full-text search, the OPD register, doctor Settings (clinic details, thresholds, schedule template, staff invites, message templates), clinic analytics summary, and PWA install with an offline fallback page.
+## 📚 Further reading
 
-Also in the app:
-
-- **Hindi and Marathi staff UI**: the whole app (landing, auth, dashboard, patients, visits, call queue, documents, OPD, settings, reports) is available in English, हिन्दी and मराठी. Switch with the language control in the sidebar (stored in the `ms_locale` cookie). Catalogues live in `lib/i18n/messages/` with compile-time and test-time key parity; see `docs/I18N.md` and `lib/i18n/GLOSSARY.md`. **The Hindi/Marathi wording has not been clinician- or native-speaker-reviewed** and must be before clinical use.
-- **Offline write queue**: recording a visit or logging a contact while offline (or when the request can't reach the server) saves it in the browser's IndexedDB and replays it when the connection returns, with a status pill, retry/discard for failures, and an idempotency key (`client_request_id`) so replays never duplicate (`lib/offlineQueue.ts`, `components/OfflineSync.tsx`). See `docs/SECURITY.md` for what is stored.
-- **WhatsApp bot**: reminders and replies (confirm / reschedule / info; English, Hindi, Marathi) via the signed `/api/whatsapp/webhook`, plus an in-app simulator on the call queue that uses the authenticated `processBotReply` server action, not the webhook (`lib/whatsappBot.ts`).
-- **Voice counselling**: generates a counselling script in Hindi, Marathi, Gujarati or English from the patient's data (`lib/voiceCounselor.ts`); the doctor can create a signed public listen link for the mother.
-- **Voice-to-vitals**: parses dictated English/Hindi/Marathi/Hinglish vitals into the visit form (`lib/voiceScribe.ts`).
-- **QR Health Pass and reception scanner**: printable mother-and-child card and a `/scan` page (camera, image upload or manual ID).
-- **Clinical flags** (`lib/clinical.ts`) and FOGSI/MoHFW-based ANC protocol definitions (`lib/clinicalProtocols.ts`), shown as assistive prompts, not diagnoses; nutrition/diet guidance and a one-page patient report.
-- **Offline demo mode** (see above).
-
-Quality: Vitest unit tests (95), one Playwright golden-path spec against live Supabase, WCAG AA colour contrast and 44px touch targets, `npm audit --omit=dev` clean at the time of writing.
-
-Not yet done: Hindi/Marathi wording for the per-clinic message templates (the field holds one language per template; wording needs the Clinical Lead's review), proactive outbound reminders (the "bot reminder" action only composes the message and logs it; staff send via the one-tap WhatsApp link, and the webhook only replies to inbound messages — a production WhatsApp Business setup needs Meta Business verification, an external approval), and Clinical Lead sign-off on the default ANC schedule windows and follow-up-risk thresholds.
-
-## Security model
-
-- **Row-level security** on every table, scoped to the user's clinic (`private.current_clinic_id()`); doctor-only operations also check `private.is_doctor()`. Views use `security_invoker`, and storage is scoped by clinic folder.
-- **Service-role client** (`lib/supabase/admin.ts`, server-only) is used in exactly three places: the WhatsApp bot/webhook, the public `/listen/<token>` page, and the staff-invite server action. The invite action checks the caller is a doctor first.
-- **Webhook**: GET requires `WHATSAPP_VERIFY_TOKEN`; POST requires a valid `X-Hub-Signature-256` HMAC (`WHATSAPP_APP_SECRET`), compared in constant time.
-- **Signed listen links**: `base64url(payload).HMAC-SHA256`, payload = patient id, language, expiry; valid 14 days. They are bearer links (anyone with the URL can open that one counselling page), served with `no-referrer`, `noindex` and `no-store` headers.
-- **Fail closed**: missing Supabase config returns 503; missing webhook or listen secrets reject requests; demo bypass requires `DEMO_MODE=1`.
-- Details and caveats: `docs/SECURITY.md`.
-
-## Project structure
-
-| Path | Contents |
+| Document | About |
 |---|---|
-| `app/(app)/` | Authenticated staff app: `today`, `patients`, `calls`, `documents`, `opd`, `scan`, `settings` |
-| `app/(auth)/` | Login, signup, onboarding and their server actions |
-| `app/listen/[token]/` | Public, signed-link counselling page for mothers |
-| `app/api/whatsapp/webhook/` | Meta WhatsApp Cloud API webhook |
-| `app/offline/`, `app/sw.ts` | PWA offline fallback and Serwist service worker |
-| `components/` | UI; heavy modals (voice, QR, edit, nutrition, charts) are lazy-loaded with `next/dynamic`; `AppNav` provides a permanent desktop sidebar that collapses to icons (Ctrl/Cmd+B, remembered in the `ms_sidebar` cookie) with an overdue badge on Call queue |
-| `lib/` | Domain logic: pregnancy dating, ANC schedule, risk, clinical flags/protocols, WhatsApp bot, voice counsellor/scribe, listen links, `snapshot.ts` (clinic worklist), `paging.ts` (50-row "Show more" for long lists) |
-| `lib/supabase/` | Browser/server/admin clients, session middleware, generated types |
-| `proxy.ts` | Next.js request proxy; runs session refresh and auth redirects |
-| `supabase/migrations/` | Schema, RLS, storage, pregnancy closure, `latest_visits` view |
-| `scripts/` | `seed.mjs`, `validate-sql.mjs` |
-| `e2e/`, `lib/*.test.ts` | Playwright and Vitest tests |
+| [`docs/POSTNATAL.md`](docs/POSTNATAL.md) | The postnatal module's contract — schedule, statuses, tables |
+| [`docs/I18N.md`](docs/I18N.md) · [glossary](lib/i18n/GLOSSARY.md) | How translations work and the agreed terminology |
+| [`docs/SECURITY.md`](docs/SECURITY.md) | Threat model, what is stored on-device, known caveats |
+| [`e2e/README.md`](e2e/README.md) | Running the end-to-end suite |
 
-`next.config.ts` sets a 30s client router cache for dynamic pages (mutations purge it) and long-lived cache headers for static assets.
+<div align="center">
 
-See `docs/SECURITY.md` for the security notes and `docs/ANALYSIS_REPORT.md` for a dated (partly superseded) project review.
+<br />
+
+*Care today. Healthier tomorrow.*
+
+</div>
